@@ -84,20 +84,57 @@ function applySearch() {
 }
 $("#search").addEventListener("input", applySearch);
 
-/* ---------- 4. Highlight the tab of the section on screen ---------- */
+/* ---------- 4. Tabs: jump to a section + highlight the one on screen ---------- */
 
-const tabs = document.querySelectorAll(".tab");
-const tabObserver = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    tabs.forEach((t) => {
-      const on = t.getAttribute("href") === "#" + e.target.id;
-      t.classList.toggle("active", on);
-      if (on) t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-    });
+const tabs = [...document.querySelectorAll(".tab")];
+const sections = [...document.querySelectorAll(".section")];
+const navH = () => document.querySelector(".tabs-wrap").offsetHeight;
+let jumping = false;
+
+// Slide the tab row sideways only (never scrolls the page itself)
+function showTab(tab) {
+  const row = document.getElementById("tabs");
+  row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+}
+
+function setActive(id) {
+  tabs.forEach((t) => {
+    const on = t.getAttribute("href") === "#" + id;
+    if (on && !t.classList.contains("active")) showTab(t);
+    t.classList.toggle("active", on);
   });
-}, { rootMargin: "-40% 0px -55% 0px" });
-document.querySelectorAll(".section").forEach((s) => tabObserver.observe(s));
+}
+
+// Tapping a tab: scroll straight to its section, below the sticky bar
+tabs.forEach((tab) => {
+  tab.addEventListener("click", (e) => {
+    e.preventDefault();
+    const target = document.querySelector(tab.getAttribute("href"));
+    if (!target || target.classList.contains("hidden")) return;
+    setActive(target.id);
+    jumping = true;
+    window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - navH() - 8 });
+    clearTimeout(tab._t);
+    tab._t = setTimeout(() => (jumping = false), 1200);
+  });
+});
+
+// While scrolling: the active section is the last one whose top has passed the bar
+function onScroll() {
+  if (jumping) return;
+  const line = navH() + 40;
+  let current = sections[0].id;
+  sections.forEach((s) => {
+    if (!s.classList.contains("hidden") && s.getBoundingClientRect().top <= line) current = s.id;
+  });
+  // at the very bottom of the page, highlight the last section
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) {
+    const visible = sections.filter((s) => !s.classList.contains("hidden"));
+    current = visible[visible.length - 1].id;
+  }
+  setActive(current);
+}
+addEventListener("scroll", onScroll, { passive: true });
 
 /* ---------- 5. Fade items in as you scroll ---------- */
 
