@@ -32,11 +32,12 @@ img { display: block; max-width: 100%; }
 .hdr-icon {
   position: relative; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--line);
   background: transparent; display: grid; place-items: center; color: var(--yellow);
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
 }
 .hdr-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cart-btn { justify-self: end; }
 .logo { justify-self: center; display: inline-flex; align-items: center; gap: 10px; color: var(--yellow); text-decoration: none; }
-.logo-mark { width: 34px; height: 34px; fill: currentColor; flex: none; }
+.logo-mark { width: 34px; height: 34px; fill: currentColor; flex: none; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
 .logo-text { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; font-weight: 900; font-size: clamp(17px, 5vw, 24px); letter-spacing: .5px; line-height: 1; }
 .badge {
   position: absolute; top: -5px; right: -5px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px;
@@ -102,15 +103,15 @@ img { display: block; max-width: 100%; }
 .tab {
   flex: none; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 99px;
   border: 1.5px solid #3a3a3a; color: var(--text); text-decoration: none; font-weight: 700; font-size: 13px;
-  letter-spacing: 1.2px; text-transform: uppercase; transition: border-color .2s, color .2s, background .2s, transform .2s, box-shadow .2s;
+  letter-spacing: 1.2px; text-transform: uppercase; transition: border-color .2s, color .2s, background .2s;
 }
 .tab.active { border-color: var(--red); color: #ff4d55; background: rgba(227, 38, 47, .1); }
 @media (hover: hover) {
-  .tab:not(.active):hover {
-    border-color: var(--yellow); color: var(--yellow); background: rgba(255, 204, 0, .08);
-    transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(255, 204, 0, .6);
-  }
-  .tab.active:hover { background: rgba(227, 38, 47, .18); }
+  .tab:not(.active):hover { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
+  .tab.active:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .hdr-icon:hover { border-color: var(--yellow); background: var(--yellow); color: var(--ink); transform: scale(1.06); }
+  .hdr-icon:hover .badge { border-color: var(--yellow); }
+  .logo:hover .logo-mark { transform: rotate(-12deg) scale(1.08); }
 }
 
 /* ============ SECTIONS ============ */
