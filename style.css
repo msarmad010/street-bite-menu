@@ -60,10 +60,10 @@ img { display: block; max-width: 100%; }
 .hero-content { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 20px 30px; }
 .hero-kicker { margin: 0 0 8px; color: var(--yellow); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .hero-title { margin: 0; font-weight: 900; font-size: clamp(48px, 15vw, 96px); line-height: .92; letter-spacing: -1px; }
-.hero-title .line { display: block; }
-.hero-title .line > span { display: inline-block; animation: rise .8s cubic-bezier(.2, .9, .2, 1) backwards; }
-.hero-title .line:nth-child(2) > span { animation-delay: .12s; }
-.hero-title .line:nth-child(3) > span { animation-delay: .24s; }
+.hero-title .hl { display: block; }
+.hero-title .hl > span { display: inline-block; animation: rise .8s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hero-title .hl:nth-child(2) > span { animation-delay: .12s; }
+.hero-title .hl:nth-child(3) > span { animation-delay: .24s; }
 .hero-title .y { color: var(--yellow); }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 .hero-cta {
