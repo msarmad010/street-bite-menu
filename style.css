@@ -102,9 +102,16 @@ img { display: block; max-width: 100%; }
 .tab {
   flex: none; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 99px;
   border: 1.5px solid #3a3a3a; color: var(--text); text-decoration: none; font-weight: 700; font-size: 13px;
-  letter-spacing: 1.2px; text-transform: uppercase; transition: border-color .2s, color .2s, background .2s;
+  letter-spacing: 1.2px; text-transform: uppercase; transition: border-color .2s, color .2s, background .2s, transform .2s, box-shadow .2s;
 }
 .tab.active { border-color: var(--red); color: #ff4d55; background: rgba(227, 38, 47, .1); }
+@media (hover: hover) {
+  .tab:not(.active):hover {
+    border-color: var(--yellow); color: var(--yellow); background: rgba(255, 204, 0, .08);
+    transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(255, 204, 0, .6);
+  }
+  .tab.active:hover { background: rgba(227, 38, 47, .18); }
+}
 
 /* ============ SECTIONS ============ */
 main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
