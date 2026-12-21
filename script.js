@@ -7,17 +7,16 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const money = (n) => "Rs " + n.toLocaleString("en-PK");
-const rs = (n) => `<small>Rs</small>${n.toLocaleString("en-PK")}`;
 const SIZE_LABEL = { small: "Small", medium: "Medium", large: "Large", family: "Family" };
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---------- Icons for each category ---------- */
-const ICONS = {
-  deals:   '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
-  burgers: '<svg viewBox="0 0 24 24"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>',
-  wraps:   '<svg viewBox="0 0 24 24"><path d="M6 20 18 8a3 3 0 0 0-4-4L4 16z"/><path d="M9 13l3 3M12 10l3 3"/></svg>',
-  sides:   '<svg viewBox="0 0 24 24"><path d="M6 10h12l-2 10H8z"/><path d="M8 10 7 4M11 10V3M14 10l1-6M17 10l1-4"/></svg>',
-  pizza:   '<svg viewBox="0 0 24 24"><path d="M12 21 3 6a14 14 0 0 1 18 0z"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="12" cy="16.5" r="1"/></svg>'
-};
+/* A number = a Pexels photo; text = your own image file */
+function imgURL(img, w = 600) {
+  if (!img) return "";
+  if (typeof img === "string") return img;
+  return `https://images.pexels.com/photos/${img}/pexels-photo-${img}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+}
+
 const PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 const MINUS = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>';
 
@@ -45,91 +44,97 @@ const LISTS = {
   pizza: addProducts(PIZZAS, "pizza")
 };
 
-/* Name as it should appear in the cart and the WhatsApp message */
+/* Name as it appears in the cart and the WhatsApp message */
 function lineName(p) {
   let n = p.name;
   if (p.cat === "pizza" && !/pizza/i.test(n)) n += " Pizza";
+  if (p.cat === "deals" && !/deal/i.test(n)) n += " Deal";
   if (p.note && !p.sizes) n += ` (${p.note})`;
   return n;
 }
 
 /* ---------- 2. Cart (saved on the phone so it survives a refresh) ---------- */
 let cart = {};
-try { cart = JSON.parse(localStorage.getItem("sb-cart") || "{}"); } catch (e) { cart = {}; }
-// drop anything that no longer exists on the menu or changed price
-Object.keys(cart).forEach((k) => {
+try { cart = JSON.parse(localStorage.getItem("sb-cart-v2") || "{}"); } catch (e) { cart = {}; }
+Object.keys(cart).forEach((k) => { // drop items that left the menu; refresh prices
   const [id, size] = k.split("|");
   const p = PRODUCTS[id];
   const price = p && (size ? p.sizes && p.sizes[size] : p.price);
-  if (!p || !price) delete cart[k]; else cart[k].price = price;
+  if (!p || !price) delete cart[k]; else { cart[k].price = price; cart[k].name = lineName(p); }
 });
 
 const keyOf = (p, size = p.selected) => (size ? `${p.id}|${size}` : p.id);
 const qtyOf = (k) => (cart[k] ? cart[k].qty : 0);
+const cartCount = () => Object.values(cart).reduce((a, l) => a + l.qty, 0);
+const cartTotal = () => Object.values(cart).reduce((a, l) => a + l.qty * l.price, 0);
+
+function save() { try { localStorage.setItem("sb-cart-v2", JSON.stringify(cart)); } catch (e) {} }
 
 function setQty(p, size, qty) {
   const k = keyOf(p, size);
   if (qty <= 0) delete cart[k];
-  else cart[k] = { qty, price: size ? p.sizes[size] : p.price, name: lineName(p), size: size ? SIZE_LABEL[size] : "" };
-  try { localStorage.setItem("sb-cart", JSON.stringify(cart)); } catch (e) { /* private mode: cart still works */ }
+  else cart[k] = { qty, price: size ? p.sizes[size] : p.price, name: lineName(p), size: size ? SIZE_LABEL[size] : "", img: p.img };
+  save();
   refreshCard(p);
   refreshCart();
 }
 
-const cartCount = () => Object.values(cart).reduce((a, l) => a + l.qty, 0);
-const cartTotal = () => Object.values(cart).reduce((a, l) => a + l.qty * l.price, 0);
+/* ---------- 3. Build categories and cards ---------- */
+const CAT_NAMES = { deals: "Deals", burgers: "Burgers", wraps: "Wraps", sides: "Sides", pizza: "Pizzas" };
+$("#cats").innerHTML = Object.keys(CAT_NAMES).map((c) => `
+  <a class="cat" href="#${c}">
+    <span class="cat-img"><img src="${imgURL(CATEGORY_IMG[c], 200)}" alt="" loading="lazy" width="78" height="78"></span>
+    ${CAT_NAMES[c]}
+  </a>`).join("");
 
-/* ---------- 3. Build the menu cards ---------- */
 function controlHTML(p) {
   const q = qtyOf(keyOf(p));
-  if (!q) return `<button type="button" class="add" data-act="add" aria-label="Add ${p.name} to cart">${PLUS}Add</button>`;
+  if (!q) return `<button type="button" class="add" data-act="add" aria-label="Add ${p.name} to cart">Add To Cart</button>`;
   return `<div class="stepper" role="group" aria-label="${p.name} quantity">
       <button type="button" data-act="dec" aria-label="Remove one ${p.name}">${MINUS}</button>
-      <output aria-live="polite">${q}</output>
+      <output aria-live="polite">${q} in cart</output>
       <button type="button" data-act="inc" aria-label="Add one more ${p.name}">${PLUS}</button>
     </div>`;
 }
 
 function cardHTML(p) {
   const price = p.sizes ? p.sizes[p.selected] : p.price;
-  const search = [p.name, p.note || "", (p.items || []).join(" "), p.cat === "pizza" ? "pizza" : ""].join(" ").toLowerCase();
+  const desc = p.items ? p.items.join(", ") : (p.note || "");
+  const search = [p.name, desc, p.cat === "pizza" ? "pizza" : "", p.cat === "deals" ? "deal combo" : ""].join(" ").toLowerCase();
   return `
   <article class="card reveal${p.featured ? " featured" : ""}" data-id="${p.id}" data-search="${search}">
-    <div class="card-top">
-      <div class="thumb" aria-hidden="true">${ICONS[p.cat]}</div>
-      <div class="card-info">
-        <h3>${p.name}${p.tag ? `<span class="tag">${p.tag}</span>` : ""}</h3>
-        ${p.note ? `<p class="note">${p.note}</p>` : ""}
-      </div>
+    <div class="card-media">
+      <img src="${imgURL(p.img)}" alt="${p.name}" loading="lazy" width="300" height="246">
+      ${p.cat === "deals" ? `<div class="name-over" aria-hidden="true">${p.name}</div>` : ""}
+      ${p.tag ? `<span class="ribbon">${p.tag}</span>` : ""}
+      ${p.featured ? `<span class="ribbon">Family size</span>` : ""}
     </div>
-    ${p.items ? `<ul class="items">${p.items.map((i) => `<li>${i}</li>`).join("")}</ul>` : ""}
-    ${p.sizes ? `<div class="sizes" role="group" aria-label="Choose size">${Object.keys(p.sizes).map((s) =>
-      `<button type="button" class="size" data-size="${s}" aria-pressed="${s === p.selected}">${SIZE_LABEL[s]}</button>`).join("")}</div>` : ""}
-    <div class="card-foot">
-      <span class="price">${rs(price)}</span>
-      <span class="ctrl">${controlHTML(p)}</span>
+    <div class="card-body">
+      <h3>${p.name}</h3>
+      ${desc ? `<p class="desc">${desc}</p>` : ""}
+      ${p.sizes ? `<div class="sizes" role="group" aria-label="Choose size">${Object.keys(p.sizes).map((s) =>
+        `<button type="button" class="size" data-size="${s}" aria-pressed="${s === p.selected}">${SIZE_LABEL[s]}</button>`).join("")}</div>` : ""}
+      <p class="price">${money(price)}</p>
+      <div class="ctrl">${controlHTML(p)}</div>
     </div>
   </article>`;
 }
 
-Object.entries(LISTS).forEach(([cat, list]) => {
-  $(`#${cat}-list`).innerHTML = list.map(cardHTML).join("");
-});
+Object.entries(LISTS).forEach(([cat, list]) => { $(`#${cat}-list`).innerHTML = list.map(cardHTML).join(""); });
 
 function refreshCard(p) {
   const card = $(`.card[data-id="${p.id}"]`);
   if (!card) return;
   $(".ctrl", card).innerHTML = controlHTML(p);
   if (p.sizes) {
-    $(".price", card).innerHTML = rs(p.sizes[p.selected]);
+    $(".price", card).textContent = money(p.sizes[p.selected]);
     $$(".size", card).forEach((b) => b.setAttribute("aria-pressed", b.dataset.size === p.selected));
   }
-  const anyInCart = Object.keys(cart).some((k) => k.split("|")[0] === p.id);
-  card.classList.toggle("in-cart", anyInCart);
+  card.classList.toggle("in-cart", Object.keys(cart).some((k) => k.split("|")[0] === p.id));
 }
 Object.values(PRODUCTS).forEach(refreshCard);
 
-/* One click listener for every card button */
+/* ---------- 4. Card buttons ---------- */
 $("main").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   const card = e.target.closest(".card");
@@ -138,25 +143,19 @@ $("main").addEventListener("click", (e) => {
   if (btn.dataset.size) { p.selected = btn.dataset.size; refreshCard(p); return; }
   const q = qtyOf(keyOf(p));
   if (btn.dataset.act === "add" || btn.dataset.act === "inc") {
+    ripple(btn, e);
+    flyToCart(btn);
     setQty(p, p.selected, q + 1);
     toast(`Added ${p.name}${p.selected ? " (" + SIZE_LABEL[p.selected] + ")" : ""}`);
-    bump();
     $(".ctrl [data-act='inc']", card)?.focus();
   }
   if (btn.dataset.act === "dec") {
     setQty(p, p.selected, q - 1);
-    if (q - 1 <= 0) $(".ctrl [data-act='add']", card)?.focus();
-    else $(".ctrl [data-act='dec']", card)?.focus();
+    ($(".ctrl [data-act='dec']", card) || $(".ctrl [data-act='add']", card))?.focus();
   }
 });
 
-/* ---------- 4. Cart bar, badge and cart sheet ---------- */
-function bump() {
-  [$("#cart-count"), $("#cb-count")].forEach((el) => {
-    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
-  });
-}
-
+/* ---------- 5. Cart bar, WhatsApp button and cart sheet ---------- */
 function refreshCart() {
   const n = cartCount(), total = cartTotal();
   $("#cart-count").textContent = n;
@@ -164,15 +163,16 @@ function refreshCart() {
   $("#open-cart").setAttribute("aria-label", `Open cart, ${n} item${n === 1 ? "" : "s"}`);
   $("#cb-count").textContent = n;
   $("#cb-total").textContent = money(total);
-  $("#cart-bar").hidden = !n || !$("#sheet").hidden;
+  $("#cart-bar").hidden = !n;
+  $(".bottom-dock").classList.toggle("has-cart", !!n);
   $("#sheet-total").textContent = money(total);
   $("#cart-empty").hidden = !!n;
   $("#order-form").hidden = !n;
   $("#send-order").disabled = !n;
   $("#clear-cart").hidden = !n;
-
   $("#cart-lines").innerHTML = Object.entries(cart).map(([k, l]) => `
     <div class="line" data-key="${k}">
+      <img src="${imgURL(l.img, 160)}" alt="" width="54" height="54">
       <div class="line-info"><b>${l.name}</b><span>${l.size ? l.size + " · " : ""}${money(l.price)} each</span></div>
       <div class="stepper" role="group" aria-label="${l.name} quantity">
         <button type="button" data-act="dec" aria-label="Remove one ${l.name}">${MINUS}</button>
@@ -188,16 +188,13 @@ $("#cart-lines").addEventListener("click", (e) => {
   if (!btn) return;
   const k = btn.closest(".line").dataset.key;
   const [id, size] = k.split("|");
-  const p = PRODUCTS[id];
-  setQty(p, size || null, qtyOf(k) + (btn.dataset.act === "inc" ? 1 : -1));
-  const again = $(`.line[data-key="${k}"] [data-act="${btn.dataset.act}"]`);
-  (again || $("#close-cart")).focus();
+  setQty(PRODUCTS[id], size || null, qtyOf(k) + (btn.dataset.act === "inc" ? 1 : -1));
+  ($(`.line[data-key="${k}"] [data-act="${btn.dataset.act}"]`) || $("#close-cart")).focus();
 });
 
 $("#clear-cart").addEventListener("click", () => {
   const ids = new Set(Object.keys(cart).map((k) => k.split("|")[0]));
-  cart = {};
-  try { localStorage.removeItem("sb-cart"); } catch (e) {}
+  cart = {}; save();
   ids.forEach((id) => refreshCard(PRODUCTS[id]));
   refreshCart();
 });
@@ -205,17 +202,14 @@ $("#clear-cart").addEventListener("click", () => {
 let lastFocus = null;
 function openCart() {
   lastFocus = document.activeElement;
-  $("#sheet").hidden = false;
-  $("#backdrop").hidden = false;
+  $("#sheet").hidden = false; $("#backdrop").hidden = false;
   document.body.classList.add("locked");
   refreshCart();
   $("#close-cart").focus();
 }
 function closeCart() {
-  $("#sheet").hidden = true;
-  $("#backdrop").hidden = true;
+  $("#sheet").hidden = true; $("#backdrop").hidden = true;
   document.body.classList.remove("locked");
-  refreshCart();
   (lastFocus || $("#open-cart")).focus();
 }
 $("#open-cart").addEventListener("click", openCart);
@@ -224,31 +218,36 @@ $("#close-cart").addEventListener("click", closeCart);
 $("#backdrop").addEventListener("click", closeCart);
 $("#sheet").addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeCart();
-  if (e.key === "Tab") { // keep keyboard focus inside the sheet
+  if (e.key === "Tab") { // keep keyboard focus inside the cart
     const f = $$("button:not([disabled]), input, textarea", $("#sheet")).filter((el) => el.offsetParent);
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   }
 });
 
-/* Delivery needs an address; takeaway and dine-in don't */
+/* WhatsApp button: with items → open the cart to send the order; empty → chat with the shop */
+$("#wa-fab").addEventListener("click", (e) => {
+  if (cartCount()) { e.preventDefault(); openCart(); }
+});
+$("#wa-fab").href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(`Hi ${SHOP.name}, I'd like to place an order.`)}`;
+// show the "Order on WhatsApp" label for a few seconds, then tuck it away
+setTimeout(() => $("#wa-fab").classList.add("open"), 900);
+setTimeout(() => $("#wa-fab").classList.remove("open"), 6500);
+
 function syncOrderType() {
-  const type = $("input[name=type]:checked").value;
-  $("#addr-field").hidden = type !== "Delivery";
+  $("#addr-field").hidden = $("input[name=type]:checked").value !== "Delivery";
 }
 $$("input[name=type]").forEach((r) => r.addEventListener("change", syncOrderType));
 syncOrderType();
 $$(".field input, .field textarea").forEach((el) => el.addEventListener("input", () => el.closest(".field").classList.remove("bad")));
 
-/* ---------- 5. Send the order to WhatsApp ---------- */
+/* ---------- 6. Send the order to WhatsApp ---------- */
 $("#send-order").addEventListener("click", () => {
   const type = $("input[name=type]:checked").value;
   const name = $("#f-name").value.trim();
   const address = $("#f-address").value.trim();
   const note = $("#f-note").value.trim();
   const err = $("#form-error");
-
-  $$(".field").forEach((f) => f.classList.remove("bad"));
   const problems = [];
   if (!name) { problems.push("your name"); $("#f-name").closest(".field").classList.add("bad"); }
   if (type === "Delivery" && !address) { problems.push("your delivery address"); $("#f-address").closest(".field").classList.add("bad"); }
@@ -260,12 +259,10 @@ $("#send-order").addEventListener("click", () => {
   }
   err.hidden = true;
 
-  const lines = Object.values(cart).map((l) =>
-    `${l.qty} x ${l.name}${l.size ? " (" + l.size + ")" : ""} = ${money(l.qty * l.price)}`);
   const msg = [
     `*New order — ${SHOP.name}*`,
     "",
-    ...lines,
+    ...Object.values(cart).map((l) => `${l.qty} x ${l.name}${l.size ? " (" + l.size + ")" : ""} = ${money(l.qty * l.price)}`),
     "",
     `*Total: ${money(cartTotal())}*`,
     "",
@@ -279,8 +276,8 @@ $("#send-order").addEventListener("click", () => {
   window.location.href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
 });
 
-/* ---------- 6. Search ---------- */
-function applySearch() {
+/* ---------- 7. Search ---------- */
+$("#search").addEventListener("input", () => {
   const q = $("#search").value.trim().toLowerCase();
   let any = false;
   $$(".section").forEach((section) => {
@@ -294,38 +291,43 @@ function applySearch() {
     if (shown) any = true;
   });
   $("#empty").hidden = any;
-}
-$("#search").addEventListener("input", applySearch);
+  if (q) $(".tabs-wrap").scrollIntoView({ block: "start" });
+});
 
-/* ---------- 7. Category chips: jump + highlight ---------- */
-const chips = $$(".chip");
+/* ---------- 8. Tabs + category buttons: jump and highlight ---------- */
+const tabs = $$(".tab");
+const cats = $$(".cat");
 const sections = $$(".section");
-const navH = () => $(".nav").offsetHeight;
+const navH = () => $(".tabs-wrap").offsetHeight;
 let jumping = false;
 
 function setActive(id) {
-  chips.forEach((c) => {
-    const on = c.getAttribute("href") === "#" + id;
-    if (on && !c.classList.contains("active")) {
-      const row = $("#chips"); // slide the chip row sideways only, never the page
-      row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: "smooth" });
+  tabs.forEach((t) => {
+    const on = t.getAttribute("href") === "#" + id;
+    if (on && !t.classList.contains("active")) {
+      const row = $("#tabs"); // slide the tab row sideways only, never the page
+      row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: REDUCED.matches ? "auto" : "smooth" });
     }
-    c.classList.toggle("active", on);
+    t.classList.toggle("active", on);
   });
+  cats.forEach((c) => c.classList.toggle("active", c.getAttribute("href") === "#" + id));
 }
-chips.forEach((chip) => chip.addEventListener("click", (e) => {
-  e.preventDefault();
-  const target = $(chip.getAttribute("href"));
+function jumpTo(id) {
+  const target = document.getElementById(id);
   if (!target || target.classList.contains("hidden")) return;
-  setActive(target.id);
+  setActive(id);
   jumping = true;
-  window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - navH() - 8 });
-  clearTimeout(chip._t);
-  chip._t = setTimeout(() => (jumping = false), 1200);
+  window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - navH() - 6 });
+  clearTimeout(jumpTo.t);
+  jumpTo.t = setTimeout(() => (jumping = false), 1200);
+}
+[...tabs, ...cats, $("#hero-cta")].forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  jumpTo(a.getAttribute("href").slice(1));
 }));
 addEventListener("scroll", () => {
   if (jumping) return;
-  const line = navH() + 40;
+  const line = navH() + 60;
   const visible = sections.filter((s) => !s.classList.contains("hidden"));
   if (!visible.length) return;
   let current = visible[0].id;
@@ -334,7 +336,45 @@ addEventListener("scroll", () => {
   setActive(current);
 }, { passive: true });
 
-/* ---------- 8. Little touches ---------- */
+/* Deals carousel arrows (bigger screens) */
+const car = $("#deals-list");
+$("#deals-prev").addEventListener("click", () => car.scrollBy({ left: -car.clientWidth * 0.8, behavior: "smooth" }));
+$("#deals-next").addEventListener("click", () => car.scrollBy({ left: car.clientWidth * 0.8, behavior: "smooth" }));
+
+/* ---------- 9. Motion: ripple, fly-to-cart, reveal, toast ---------- */
+function ripple(btn, e) {
+  if (REDUCED.matches) return;
+  const r = btn.getBoundingClientRect();
+  const s = Math.max(r.width, r.height);
+  const dot = document.createElement("span");
+  dot.className = "ripple";
+  dot.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+  btn.appendChild(dot);
+  setTimeout(() => dot.remove(), 600);
+}
+
+function flyToCart(fromEl) {
+  const bump = () => [$("#cart-count"), $("#cb-count"), $("#open-cart")].forEach((el) => {
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+  });
+  if (REDUCED.matches) return bump();
+  const target = $("#cart-bar").hidden ? $("#open-cart") : $("#cb-count");
+  const a = fromEl.getBoundingClientRect();
+  const b = (target.offsetParent ? target : $("#open-cart")).getBoundingClientRect();
+  const dot = document.createElement("div");
+  dot.className = "fly";
+  dot.style.left = a.left + a.width / 2 - 11 + "px";
+  dot.style.top = a.top + a.height / 2 - 11 + "px";
+  document.body.appendChild(dot);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  dot.animate([
+    { transform: "translate(0,0) scale(1)", opacity: 1 },
+    { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 80}px) scale(1.2)`, opacity: 1, offset: 0.5 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.4)`, opacity: 0.6 }
+  ], { duration: 650, easing: "cubic-bezier(.5,0,.6,1)" }).onfinish = () => { dot.remove(); bump(); };
+}
+
 let toastTimer;
 function toast(text) {
   const t = $("#toast");
@@ -346,23 +386,12 @@ function toast(text) {
 
 const reveal = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
-}), { threshold: 0.08 });
+}), { threshold: 0.05 });
 $$(".reveal").forEach((el) => reveal.observe(el));
-
-$$(".card").forEach((card) => {
-  card.addEventListener("pointermove", (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--x", `${e.clientX - r.left}px`);
-    card.style.setProperty("--y", `${e.clientY - r.top}px`);
-  });
-  card.addEventListener("pointerdown", () => card.classList.add("lit"));
-  card.addEventListener("pointerup", () => card.classList.remove("lit"));
-  card.addEventListener("pointerleave", () => card.classList.remove("lit"));
-});
 
 /* Shop details */
 $("#shop-address").textContent = `${SHOP.address} · ${SHOP.phone.replace("+92", "0")}`;
 if (SHOP.hours) { $("#shop-hours").textContent = SHOP.hours; $("#shop-hours").hidden = false; }
-$("#call-link").href = `tel:${SHOP.phone}`;
+$("#hdr-call").href = `tel:${SHOP.phone}`;
 
 refreshCart();
