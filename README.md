@@ -1,12 +1,12 @@
 # The Street Bite — Online Menu
 
-A mobile menu website (plain HTML, CSS and JavaScript). Customers scan a QR code and see it on their phone.
+A mobile menu and ordering website (plain HTML, CSS and JavaScript). Customers scan a QR code, add items to a cart, and send the order to the shop on WhatsApp.
 
 ## Files
 - `index.html` — the page structure (header, tabs, sections, buttons)
 - `style.css`  — colours, fonts, layout, animations
 - `data.js`    — ALL menu items and prices. Edit this one to change the menu.
-- `script.js`  — reads data.js and builds the page; search, pizza sizes, tab highlight
+- `script.js`  — reads data.js and builds the page; cart, sizes, WhatsApp order message, search, tab highlight
 
 ## Put it online with GitHub Pages (free)
 1. Sign in at github.com → New repository → name it `street-bite-menu` → Public → Create.

@@ -4,7 +4,10 @@
    - Change a price: edit the number.
    - Add an item: copy a line, paste it, change the name/price.
    - Remove an item: delete its line.
+   - An item with sizes uses  sizes: { medium: 250, large: 350 }  instead of price.
    Save, upload to GitHub, and the live menu updates in ~1 minute.
+   Tip: after editing, change ?v=NUMBER in index.html to a new number
+   so customers' phones load the new prices straight away.
    ============================================================ */
 
 const SHOP = {
@@ -51,7 +54,7 @@ const SIDES = [
   { name: "Hot Shots",     price: 599, note: "10 pcs" },
   { name: "Chicken Wings", price: 499, note: "6 pcs" },
   { name: "Nuggets",       price: 499, note: "10 pcs" },
-  { name: "Fries",         price: 250, note: "Medium · Large Rs 350" },
+  { name: "Fries",         sizes: { medium: 250, large: 350 } },
   { name: "Loaded Fries",  price: 700 },
   { name: "Loaded Fries",  price: 799, note: "with cheese" }
 ];
