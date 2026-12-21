@@ -52,7 +52,7 @@ img { display: block; max-width: 100%; }
 .hero { position: relative; overflow: hidden; height: min(64vh, 520px); min-height: 380px; max-width: 1180px; margin: 0 auto; border-radius: 0 0 28px 28px; }
 .hero-img {
   position: absolute; inset: -4%;
-  background: url("https://images.pexels.com/photos/11519277/pexels-photo-11519277.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover;
+  background: url("https://images.pexels.com/photos/36863577/pexels-photo-36863577.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover;
   animation: kenburns 16s ease-in-out infinite alternate;
 }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-2%, 1%); } }
@@ -60,12 +60,12 @@ img { display: block; max-width: 100%; }
 .hero-content { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 20px 30px; }
 .hero-kicker { margin: 0 0 8px; color: var(--yellow); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .hero-title { margin: 0; font-weight: 900; font-size: clamp(48px, 15vw, 96px); line-height: .92; letter-spacing: -1px; }
-.hero-title .line { display: block; overflow: hidden; }
+.hero-title .line { display: block; }
 .hero-title .line > span { display: inline-block; animation: rise .8s cubic-bezier(.2, .9, .2, 1) backwards; }
 .hero-title .line:nth-child(2) > span { animation-delay: .12s; }
 .hero-title .line:nth-child(3) > span { animation-delay: .24s; }
 .hero-title .y { color: var(--yellow); }
-@keyframes rise { from { transform: translateY(105%); } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 .hero-cta {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; min-height: 52px; padding: 0 26px;
   border-radius: 99px; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 16px; text-decoration: none;

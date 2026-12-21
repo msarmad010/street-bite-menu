@@ -31,13 +31,13 @@ const CATEGORY_IMG = {
 
 const DEALS = [
   { name: "Solo Snack",    price: 580,  img: 36863577, items: ["1 Zinger Burger", "1 Fries", "Drink 300ml"] },
-  { name: "Pizza Buddy",   price: 950,  img: 11519277, items: ["1 Zinger Burger", "1 Small Pizza", "Drink 300ml"] },
+  { name: "Pizza Buddy",   price: 950,  img: 803290, items: ["1 Zinger Burger", "1 Small Pizza", "Drink 300ml"] },
   { name: "Zinger Duo",    price: 1150, img: 14537694, items: ["2 Zinger Burgers", "4 Nuggets", "Small Fries", "Drink 500ml"] },
-  { name: "Pizza Pair",    price: 1499, img: 19130186, items: ["2 Small Pizzas", "1 Zinger Burger", "Drink 500ml"] },
+  { name: "Pizza Pair",    price: 1499, img: 2271196, items: ["2 Small Pizzas", "1 Zinger Burger", "Drink 500ml"] },
   { name: "Squad Box",     price: 1899, img: 6941027,  items: ["3 Zinger Burgers", "1 Zinger Shawarma", "4 Nuggets", "Small Fries", "Drink 1.5 Litre"] },
-  { name: "Pizza Party",   price: 2199, img: 803290,   items: ["1 Large Pizza", "1 Medium Pizza", "Drink 1.5 Litre"] },
+  { name: "Pizza Party",   price: 2199, img: 4109073,  items: ["1 Large Pizza", "1 Medium Pizza", "Drink 1.5 Litre"] },
   { name: "Double Large",  price: 2299, img: 26575528, items: ["2 Large Pizzas", "Drink 1.5 Litre"] },
-  { name: "Mix Feast",     price: 2499, img: 32955837, items: ["1 Medium Pizza", "1 Small Pizza", "3 Zinger Burgers", "Drink 1.5 Litre"] },
+  { name: "Mix Feast",     price: 2499, img: 6896379,  items: ["1 Medium Pizza", "1 Small Pizza", "3 Zinger Burgers", "Drink 1.5 Litre"] },
   { name: "Zinger Squad",  price: 2499, img: 27668695, items: ["5 Zinger Burgers", "1 Paratha Roll", "1 Small Fries", "Drink 1.5 Litre"] },
   { name: "Family Feast",  price: 3899, img: 8753755,  items: ["1 Family Pizza", "1 Large Pizza", "2 Zinger Burgers", "Drink 1.5 Litre"], featured: true }
 ];
@@ -49,7 +49,7 @@ const BURGERS = [
   { name: "Pizza Burger",   price: 599, img: 7962694 },
   { name: "Grill Burger",   price: 599, img: 16962426 },
   { name: "Fish Burger",    price: 499, img: 11354334 },
-  { name: "Chapli Burger",  price: 320, img: 32955837 },
+  { name: "Chapli Burger",  price: 320, img: 6896379 },
   { name: "Chicken Burger", price: 300, img: 11354334 }
 ];
 
@@ -75,9 +75,9 @@ const PIZZAS = [
   { name: "Chicken Fajita",       img: 8753755,  small: 549,  medium: 899,  large: 1299, family: 1799 },
   { name: "Chicken Tikka",        img: 26575528, small: 549,  medium: 899,  large: 1299, family: 1799 },
   { name: "Chicken Supreme",      img: 803290,   small: 599,  medium: 899,  large: 1399, family: 1899 },
-  { name: "Malai Boti",           img: 19130186, small: 599,  medium: 950,  large: 1399, family: 1899 },
-  { name: "Kabab Pizza",          img: 2271196,  small: null, medium: 999,  large: 1599, family: 2200 },
-  { name: "Lasagna Pizza",        img: 3682837,  small: null, medium: 999,  large: 1600, family: 1999 },
+  { name: "Malai Boti",           img: 2271196,  small: 599,  medium: 950,  large: 1399, family: 1899 },
+  { name: "Kabab Pizza",          img: 3682837,  small: null, medium: 999,  large: 1599, family: 2200 },
+  { name: "Lasagna Pizza",        img: 11710526, small: null, medium: 999,  large: 1600, family: 1999 },
   { name: "Crown Crust",          img: 26575528, small: null, medium: 1099, large: 1499, family: 2100 },
   { name: "Beef Pepperoni",       img: 4109073,  small: null, medium: 1199, large: 1599, family: 2499 },
   { name: "Kabab Crust",          img: 11710526, small: null, medium: 1200, large: 1600, family: 2200 },
