@@ -80,13 +80,6 @@ function setQty(p, size, qty) {
 }
 
 /* ---------- 3. Build categories and cards ---------- */
-const CAT_NAMES = { deals: "Deals", burgers: "Burgers", wraps: "Wraps", sides: "Sides", pizza: "Pizzas" };
-$("#cats").innerHTML = Object.keys(CAT_NAMES).map((c) => `
-  <a class="cat" href="#${c}">
-    <span class="cat-img"><img src="${imgURL(CATEGORY_IMG[c], 200)}" alt="" loading="lazy" width="78" height="78"></span>
-    ${CAT_NAMES[c]}
-  </a>`).join("");
-
 function controlHTML(p) {
   const q = qtyOf(keyOf(p));
   if (!q) return `<button type="button" class="add" data-act="add" aria-label="Add ${p.name} to cart">Add To Cart</button>`;
@@ -235,7 +228,10 @@ setTimeout(() => $("#wa-fab").classList.add("open"), 900);
 setTimeout(() => $("#wa-fab").classList.remove("open"), 6500);
 
 function syncOrderType() {
-  $("#addr-field").hidden = $("input[name=type]:checked").value !== "Delivery";
+  const radios = $$("input[name=type]");
+  const i = radios.findIndex((r) => r.checked);
+  $("#seg-opts").style.setProperty("--i", i);   // slides the black pill to the chosen option
+  $("#addr-field").hidden = radios[i].value !== "Delivery";
 }
 $$("input[name=type]").forEach((r) => r.addEventListener("change", syncOrderType));
 syncOrderType();
@@ -260,7 +256,7 @@ $("#send-order").addEventListener("click", () => {
   err.hidden = true;
 
   const msg = [
-    `*New order — ${SHOP.name}*`,
+    `Hi ${SHOP.name}, I would like to order:`,
     "",
     ...Object.values(cart).map((l) => `${l.qty} x ${l.name}${l.size ? " (" + l.size + ")" : ""} = ${money(l.qty * l.price)}`),
     "",
@@ -296,7 +292,6 @@ $("#search").addEventListener("input", () => {
 
 /* ---------- 8. Tabs + category buttons: jump and highlight ---------- */
 const tabs = $$(".tab");
-const cats = $$(".cat");
 const sections = $$(".section");
 const navH = () => $(".tabs-wrap").offsetHeight;
 let jumping = false;
@@ -310,7 +305,6 @@ function setActive(id) {
     }
     t.classList.toggle("active", on);
   });
-  cats.forEach((c) => c.classList.toggle("active", c.getAttribute("href") === "#" + id));
 }
 function jumpTo(id) {
   const target = document.getElementById(id);
@@ -321,7 +315,7 @@ function jumpTo(id) {
   clearTimeout(jumpTo.t);
   jumpTo.t = setTimeout(() => (jumping = false), 1200);
 }
-[...tabs, ...cats, $("#hero-cta")].forEach((a) => a.addEventListener("click", (e) => {
+[...tabs, $("#hero-cta")].forEach((a) => a.addEventListener("click", (e) => {
   e.preventDefault();
   jumpTo(a.getAttribute("href").slice(1));
 }));

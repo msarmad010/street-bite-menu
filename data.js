@@ -16,17 +16,8 @@ const SHOP = {
   name: "The Street Bite",
   phone: "+923034068782",
   whatsapp: "923034068782",    // digits only, no + or spaces
-  address: "Jutt Chowk",
+  address: "Jutt Chowk, Aitchison Society, Raiwind Road",
   hours: ""                    // e.g. "Open daily 12pm – 2am" (leave empty to hide)
-};
-
-/* Photo used for each category's round button at the top */
-const CATEGORY_IMG = {
-  deals: 6941027,
-  burgers: 5474836,
-  wraps: 40262789,
-  sides: 12946719,
-  pizza: 8753755
 };
 
 const DEALS = [
