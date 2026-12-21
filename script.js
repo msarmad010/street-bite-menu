@@ -256,7 +256,7 @@ $("#send-order").addEventListener("click", () => {
   err.hidden = true;
 
   const msg = [
-    `Hi ${SHOP.name}, I would like to order:`,
+    `*Hi ${SHOP.name}, I would like to order:*`,
     "",
     ...Object.values(cart).map((l) => `${l.qty} x ${l.name}${l.size ? " (" + l.size + ")" : ""} = ${money(l.qty * l.price)}`),
     "",
