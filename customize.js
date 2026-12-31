@@ -170,12 +170,8 @@ function priceOf(p, size, sel) {
 
 /* ---------- Layered preview drawings ---------- */
 const DEFS = `<defs>
-  <linearGradient id="cbBun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".3" stop-color="#eaa84c"/><stop offset="1" stop-color="#8f4f14"/></linearGradient>
-  <linearGradient id="cbPatty" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e5530"/><stop offset=".5" stop-color="#5b2d13"/><stop offset="1" stop-color="#2a1206"/></linearGradient>
-  <linearGradient id="cbCheeseG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#f0a80c"/></linearGradient>
-  <linearGradient id="cbLettuce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4ef8e"/><stop offset="1" stop-color="#3f8a24"/></linearGradient>
-  <linearGradient id="cbSauce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbef"/><stop offset="1" stop-color="#dcc086"/></linearGradient>
-  <linearGradient id="cbFry" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe98a"/><stop offset=".5" stop-color="#f6c343"/><stop offset="1" stop-color="#c98a1a"/></linearGradient>
+  <linearGradient id="cbBun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9cf7a"/><stop offset="1" stop-color="#c9822a"/></linearGradient>
+  <linearGradient id="cbPatty" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4321"/><stop offset="1" stop-color="#3a1c0b"/></linearGradient>
   <linearGradient id="cbChick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eda859"/><stop offset="1" stop-color="#a6561b"/></linearGradient>
   <radialGradient id="cbTom" cx=".4" cy=".4" r=".6"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#c8241a"/></radialGradient>
   <radialGradient id="cbMush" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e8cfa3"/><stop offset="1" stop-color="#a77c46"/></radialGradient>
@@ -196,16 +192,13 @@ function burgerDraw(kind, t, extra) {
   switch (kind) {
     case "bunB": return `<rect x="${c - 104}" y="${f1(t)}" width="208" height="22" rx="11" fill="url(#cbBun)"/>`;
     case "patty": return `<rect x="${c - 100}" y="${f1(t)}" width="200" height="24" rx="12" fill="url(#cbPatty)"/>` +
-      `<path d="M${c - 70} ${f1(t + 8)}h26M${c - 14} ${f1(t + 16)}h30M${c + 40} ${f1(t + 8)}h24" stroke="#1e0c04" stroke-width="2.2" stroke-linecap="round" opacity=".5" fill="none"/>` +
-      `<rect x="${c - 84}" y="${f1(t + 3)}" width="150" height="4" rx="2" fill="#fff" opacity=".12"/>` +
-      [-78, -36, 12, 58].map((d, i) => `<ellipse cx="${c + d}" cy="${f1(t + 12 + (i % 2) * 3)}" rx="${4 + (i % 3)}" ry="2.2" fill="#140702" opacity=".35"/>`).join("");
+      `<path d="M${c - 70} ${f1(t + 8)}h26M${c - 14} ${f1(t + 16)}h30M${c + 40} ${f1(t + 8)}h24" stroke="#1e0c04" stroke-width="2.2" stroke-linecap="round" opacity=".5" fill="none"/>`;
     case "crispy": return `<rect x="${c - 98}" y="${f1(t)}" width="196" height="22" rx="9" fill="url(#cbChick)"/>` +
       [-60, -20, 25, 62].map((d) => `<circle cx="${c + d}" cy="${f1(t + 11)}" r="2.4" fill="#6b3511" opacity=".55"/>`).join("");
-    case "cheese": return `<path d="M${c - 108} ${f1(t)} H${c + 108} V${f1(t + 6)} Q${c + 81} ${f1(t + 12)} ${c + 54} ${f1(t + 6)} Q${c + 27} ${f1(t + 12)} ${c} ${f1(t + 6)} Q${c - 27} ${f1(t + 12)} ${c - 54} ${f1(t + 6)} Q${c - 81} ${f1(t + 12)} ${c - 108} ${f1(t + 6)} Z" fill="url(#cbCheeseG)" stroke="rgba(120,80,0,.25)" stroke-width=".8"/>` +
-        `<path d="M${c - 100} ${f1(t + 2)} H${c + 100}" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>`;
-    case "sauce": return `<path d="M${c - 106} ${f1(t + 1)} Q${c - 80} ${f1(t - 3)} ${c - 53} ${f1(t + 1)} T${c} ${f1(t + 1)} T${c + 53} ${f1(t + 1)} T${c + 106} ${f1(t + 1)} V${f1(t + 7)} H${c - 106} Z" fill="url(#cbSauce)"/>`;
-    case "lettuce": return wave(c, t, 16, 212, "url(#cbLettuce)", "#3d7a22") + `<path d="M${c - 80} ${f1(t + 9)} q20 -4 40 0 M${c + 20} ${f1(t + 11)} q24 -3 46 1" stroke="#5f9f3a" stroke-width="1" fill="none" opacity=".6"/>`;
-    case "tomato": return row(5, (x) => `<ellipse cx="${f1(x)}" cy="${f1(t + 5.5)}" rx="18" ry="5.5" fill="url(#cbTom)" stroke="#f7d6c8" stroke-width="1.6"/><ellipse cx="${f1(x - 3)}" cy="${f1(t + 4)}" rx="6" ry="2" fill="#fff" opacity=".35"/>`);
+    case "cheese": return `<path d="M${c - 108} ${f1(t)} H${c + 108} V${f1(t + 6)} Q${c + 81} ${f1(t + 12)} ${c + 54} ${f1(t + 6)} Q${c + 27} ${f1(t + 12)} ${c} ${f1(t + 6)} Q${c - 27} ${f1(t + 12)} ${c - 54} ${f1(t + 6)} Q${c - 81} ${f1(t + 12)} ${c - 108} ${f1(t + 6)} Z" fill="${CHEESE_CLR[extra]}" stroke="rgba(0,0,0,.12)"/>`;
+    case "sauce": return `<path d="M${c - 106} ${f1(t + 1)} Q${c - 80} ${f1(t - 3)} ${c - 53} ${f1(t + 1)} T${c} ${f1(t + 1)} T${c + 53} ${f1(t + 1)} T${c + 106} ${f1(t + 1)} V${f1(t + 7)} H${c - 106} Z" fill="${SAUCE_CLR[extra]}"/>`;
+    case "lettuce": return wave(c, t, 16, 212, "#7cc24b", "#4f9a2e");
+    case "tomato": return row(5, (x) => `<ellipse cx="${f1(x)}" cy="${f1(t + 5.5)}" rx="18" ry="5.5" fill="url(#cbTom)" stroke="#f7d6c8" stroke-width="1.6"/>`);
     case "onion": return row(5, (x) => `<ellipse cx="${f1(x)}" cy="${f1(t + 4.5)}" rx="15" ry="3.4" fill="none" stroke="#eadcf7" stroke-width="3"/>`);
     case "pickles": return row(6, (x) => `<ellipse cx="${f1(x)}" cy="${f1(t + 4.5)}" rx="8" ry="4" fill="#4a8f2f" stroke="#2f5f1d" stroke-width=".8"/>`);
     case "jalapeno": return row(6, (x) => `<rect x="${f1(x - 6)}" y="${f1(t + 1.5)}" width="12" height="6" rx="3" fill="#4fb53a" stroke="#2c6e1f" stroke-width=".8"/>`);
@@ -226,18 +219,13 @@ function burgerArt(sel) {
 
   const layers = [{ k: "shadow", svg: `<ellipse cx="${CX}" cy="292" rx="118" ry="9" fill="#000" opacity=".4"/>` }];
   let y = 284;
-  items.forEach(([k, kind, extra]) => {
-    y -= BURGER_H[kind];
-    layers.push({ k, svg: burgerDraw(kind, y, extra) + `<rect x="${CX - 96}" y="${f1(y + BURGER_H[kind] - 1)}" width="192" height="3" rx="1.5" fill="#000" opacity=".22"/>` });
-  });
+  items.forEach(([k, kind, extra]) => { y -= BURGER_H[kind]; layers.push({ k, svg: burgerDraw(kind, y, extra) }); });
 
   const seeds = has("bun", "sesame")
     ? [-62, -40, -18, 4, 26, 48, -51, -29, -7, 15, 37, 59].map((dx, i) =>
         `<ellipse cx="${CX + dx}" cy="${f1(y - 16 - (i % 3) * 5)}" rx="3" ry="1.6" fill="#fff7e6" transform="rotate(${(i * 37) % 60 - 30} ${CX + dx} ${f1(y - 16)})"/>`).join("")
     : "";
-  layers.push({ k: "top", svg: `<path d="M${CX - 108} ${f1(y)} C${CX - 108} ${f1(y - 50)} ${CX + 108} ${f1(y - 50)} ${CX + 108} ${f1(y)} Z" fill="url(#cbBun)"/>` +
-    `<rect x="${CX - 106}" y="${f1(y - 8)}" width="212" height="8" rx="4" fill="#7a3f0e" opacity=".35"/>` +
-    `${seeds}` });
+  layers.push({ k: "top", svg: `<path d="M${CX - 108} ${f1(y)} C${CX - 108} ${f1(y - 50)} ${CX + 108} ${f1(y - 50)} ${CX + 108} ${f1(y)} Z" fill="url(#cbBun)"/>${seeds}` });
   return { vb: `0 ${f1(y - 46)} 320 ${f1(306 - (y - 46))}`, layers };
 }
 
@@ -265,7 +253,7 @@ function pizzaArt(size, sel) {
   base += `<circle cx="150" cy="150" r="128" fill="#f0c27b"/><circle cx="150" cy="150" r="120" fill="#d64a2b" opacity=".92"/>`;
   const layers = [
     { k: "base", svg: base },
-    { k: "cheese", svg: `<circle cx="150" cy="150" r="114" fill="url(#cbCheese)" opacity="${cheese === "light" ? 0.5 : 1}"/><ellipse cx="120" cy="104" rx="46" ry="18" fill="#fff" opacity="${cheese === "light" ? 0.1 : 0.3}" transform="rotate(-30 120 104)"/>` }
+    { k: "cheese", svg: `<circle cx="150" cy="150" r="114" fill="url(#cbCheese)" opacity="${cheese === "light" ? 0.5 : 1}"/>` }
   ];
   if (cheese === "extra") for (let i = 0; i < 34; i++) {
     const a = i * 2.39996, r = 100 * Math.sqrt((i + 0.5) / 34);
@@ -275,8 +263,7 @@ function pizzaArt(size, sel) {
   (sel.topping || []).forEach((t, ti) => {
     for (let i = 0; i < N[t]; i++) {
       const a = i * 2.39996 + ti * 0.9, r = 100 * Math.sqrt((i + 0.5) / N[t]);
-      const tx = 150 + r * Math.cos(a), ty = 150 + r * Math.sin(a);
-      layers.push({ k: `top-${t}-${i}`, svg: `<circle cx="${f1(tx + 1.5)}" cy="${f1(ty + 2)}" r="4" fill="#5a2a00" opacity=".3"/>` + topShape(t, tx, ty, (i * 53) % 180) });
+      layers.push({ k: `top-${t}-${i}`, svg: topShape(t, 150 + r * Math.cos(a), 150 + r * Math.sin(a), (i * 53) % 180) });
     }
   });
   return { vb: "0 0 300 300", style: `width:${PZ[size] || 78}%`, layers };
@@ -318,7 +305,7 @@ function friesArt(size, sel) {
     const dome = Math.max(0, 1 - Math.abs(px - 160) / 90);
     const py = 176 - rnd() * (30 + 110 * dome);
     const ang = -50 + rnd() * 100;
-    L.push({ k: `fry-${i}`, svg: `<rect x="${f1(px - 3)}" y="${f1(py - 14)}" width="6" height="28" rx="2" fill="url(#cbFry)" stroke="#b87512" stroke-width=".6" transform="rotate(${f1(ang)} ${f1(px)} ${f1(py)})"/>` });
+    L.push({ k: `fry-${i}`, svg: `<rect x="${f1(px - 3)}" y="${f1(py - 14)}" width="6" height="28" rx="2" fill="#f6c343" stroke="#c98a1a" stroke-width=".8" transform="rotate(${f1(ang)} ${f1(px)} ${f1(py)})"/>` });
   }
   if ((sel.cheese || []).length) L.push({ k: "cheese", svg: `<path d="M86 150 Q120 116 160 126 T236 148 Q246 180 222 182 H100 Q80 180 86 150 Z" fill="#ffc83a" opacity=".93"/>` });
   if ((sel.toppings || []).includes("chicken")) for (let i = 0; i < 8; i++) {
