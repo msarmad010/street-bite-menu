@@ -90,10 +90,13 @@ function controlHTML(p) {
     </div>`;
 }
 
+/* Extra words each category is found by, so "wrap" or "fries" finds the right items */
+const CAT_WORDS = { deals: "deal combo", burgers: "burger burgers", wraps: "wrap wraps shawarma", sides: "side sides fries", pizza: "pizza pizzas" };
+
 function cardHTML(p) {
   const price = p.sizes ? p.sizes[p.selected] : p.price;
   const desc = p.items ? p.items.join(", ") : (p.note || "");
-  const search = [p.name, desc, p.cat === "pizza" ? "pizza" : "", p.cat === "deals" ? "deal combo" : ""].join(" ").toLowerCase();
+  const search = [p.name, desc, CAT_WORDS[p.cat] || ""].join(" ").toLowerCase();
   return `
   <article class="card reveal${p.featured ? " featured" : ""}" data-id="${p.id}" data-search="${search}">
     <div class="card-media">
@@ -272,22 +275,33 @@ $("#send-order").addEventListener("click", () => {
   window.location.href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
 });
 
-/* ---------- 7. Search ---------- */
+/* ---------- 7. Search: whole words from the start of each word; name matches first ---------- */
+const CARD_ORDER = new Map($$(".card").map((c, i) => [c, i]));
 $("#search").addEventListener("input", () => {
-  const q = $("#search").value.trim().toLowerCase();
+  const terms = $("#search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let any = false;
   $$(".section").forEach((section) => {
-    let shown = 0;
-    $$(".card", section).forEach((card) => {
-      const match = !q || card.dataset.search.includes(q);
-      card.classList.toggle("hidden", !match);
-      if (match) { shown++; card.classList.add("in"); }
+    const grid = $(".grid, .carousel", section);
+    const scored = $$(".card", section).map((card) => {
+      const words = card.dataset.search.split(/[^a-z0-9.]+/).filter(Boolean);
+      const name = $("h3", card).textContent.toLowerCase();
+      const ok = !terms.length || terms.every((t) => words.some((w) => w.startsWith(t)));
+      const score = !terms.length ? 0 : terms.every((t) => name.includes(t)) ? 2 : 1;
+      return { card, ok, score };
     });
+    let shown = 0;
+    scored.forEach(({ card, ok }) => {
+      card.classList.toggle("hidden", !ok);
+      if (ok) { shown++; card.classList.add("in"); }
+    });
+    scored
+      .sort((a, b) => b.score - a.score || CARD_ORDER.get(a.card) - CARD_ORDER.get(b.card))
+      .forEach(({ card }) => grid.appendChild(card));
     section.classList.toggle("hidden", !shown);
     if (shown) any = true;
   });
   $("#empty").hidden = any;
-  if (q) $(".tabs-wrap").scrollIntoView({ block: "start" });
+  if (terms.length) $(".tabs-wrap").scrollIntoView({ block: "start" });
 });
 
 /* ---------- 8. Tabs + category buttons: jump and highlight ---------- */
