@@ -56,12 +56,11 @@ function lineName(p) {
 /* ---------- 2. Cart (saved on the phone so it survives a refresh) ---------- */
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("sb-cart-v2") || "{}"); } catch (e) { cart = {}; }
-Object.keys(cart).forEach((k) => { // drop items that left the menu; refresh prices and options
-  const [id, sk] = k.split("|");
+Object.keys(cart).forEach((k) => { // drop items that left the menu; refresh prices
+  const [id, size] = k.split("|");
   const p = PRODUCTS[id];
-  if (!p || (p.sizes && !p.sizes[sk])) { delete cart[k]; return; }
-  const pr = priceOf(p, sk || null, cleanSel(p, cart[k].cfg || defaultSel(p)));
-  Object.assign(cart[k], { price: pr.unit, name: lineName(p), adds: pr.adds, removes: pr.removes });
+  const price = p && (size ? p.sizes && p.sizes[size] : p.price);
+  if (!p || !price) delete cart[k]; else { cart[k].price = price; cart[k].name = lineName(p); }
 });
 
 const keyOf = (p, size = p.selected) => (size ? `${p.id}|${size}` : p.id);
@@ -110,7 +109,6 @@ function cardHTML(p) {
         `<button type="button" class="size" data-size="${s}" aria-pressed="${s === p.selected}">${SIZE_LABEL[s]}</button>`).join("")}</div>` : ""}
       <p class="price">${money(price)}</p>
       <div class="ctrl">${controlHTML(p)}</div>
-      ${isCustomisable(p) ? `<button type="button" class="cust" data-act="cust">Customize</button>` : ""}
     </div>
   </article>`;
 }
@@ -136,7 +134,6 @@ $("main").addEventListener("click", (e) => {
   if (!btn || !card) return;
   const p = PRODUCTS[card.dataset.id];
   if (btn.dataset.size) { p.selected = btn.dataset.size; refreshCard(p); return; }
-  if (btn.dataset.act === "cust") { openConfigurator(p, { size: p.selected, trigger: btn }); return; }
   const q = qtyOf(keyOf(p));
   if (btn.dataset.act === "add" || btn.dataset.act === "inc") {
     ripple(btn, e);
@@ -166,41 +163,27 @@ function refreshCart() {
   $("#order-form").hidden = !n;
   $("#send-order").disabled = !n;
   $("#clear-cart").hidden = !n;
-  $("#cart-lines").innerHTML = Object.entries(cart).map(([k, l]) => {
-    const p = PRODUCTS[k.split("|")[0]];
-    const det = [...(l.adds || []).map((a) => "+ " + a), ...(l.removes || []).map((r) => "No " + r)];
-    return `
+  $("#cart-lines").innerHTML = Object.entries(cart).map(([k, l]) => `
     <div class="line" data-key="${k}">
       <img src="${imgURL(l.img, 160)}" alt="" width="54" height="54">
-      <div class="line-info"><b>${l.name}</b><span>${l.size ? l.size + " · " : ""}${money(l.price)} each</span>
-        ${det.length ? `<small class="line-det">${det.join(" · ")}</small>` : ""}
-        ${p && isCustomisable(p) ? `<button type="button" class="edit-btn" data-act="edit">Edit customization</button>` : ""}</div>
+      <div class="line-info"><b>${l.name}</b><span>${l.size ? l.size + " · " : ""}${money(l.price)} each</span></div>
       <div class="stepper" role="group" aria-label="${l.name} quantity">
         <button type="button" data-act="dec" aria-label="Remove one ${l.name}">${MINUS}</button>
         <output>${l.qty}</output>
         <button type="button" data-act="inc" aria-label="Add one more ${l.name}">${PLUS}</button>
       </div>
       <span class="line-total">${money(l.qty * l.price)}</span>
-    </div>`;
-  }).join("");
+    </div>`).join("");
 }
 
 $("#cart-lines").addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-act]");
   if (!btn) return;
   const k = btn.closest(".line").dataset.key;
-  if (btn.dataset.act === "edit") { closeCart(); editCartLine(k); return; }
-  setLine(k, cart[k].qty + (btn.dataset.act === "inc" ? 1 : -1));
+  const [id, size] = k.split("|");
+  setQty(PRODUCTS[id], size || null, qtyOf(k) + (btn.dataset.act === "inc" ? 1 : -1));
   ($(`.line[data-key="${k}"] [data-act="${btn.dataset.act}"]`) || $("#close-cart")).focus();
 });
-
-function setLine(k, qty) {
-  const p = PRODUCTS[k.split("|")[0]];
-  if (qty <= 0) delete cart[k]; else cart[k].qty = qty;
-  save();
-  if (p) refreshCard(p);
-  refreshCart();
-}
 
 $("#clear-cart").addEventListener("click", () => {
   const ids = new Set(Object.keys(cart).map((k) => k.split("|")[0]));
@@ -275,12 +258,7 @@ $("#send-order").addEventListener("click", () => {
   const msg = [
     `*Hi ${SHOP.name}, I would like to order:*`,
     "",
-    ...Object.values(cart).flatMap((l) => {
-      const lines = [`${l.qty} x ${l.name}${l.size ? " (" + l.size + ")" : ""} = ${money(l.qty * l.price)}`];
-      if (l.adds && l.adds.length) lines.push(`   + ${l.adds.join(", ")}`);
-      if (l.removes && l.removes.length) lines.push(`   - ${l.removes.map((r) => "No " + r).join(", ")}`);
-      return lines;
-    }),
+    ...Object.values(cart).map((l) => `${l.qty} x ${l.name}${l.size ? " (" + l.size + ")" : ""} = ${money(l.qty * l.price)}`),
     "",
     `*Total: ${money(cartTotal())}*`,
     "",
