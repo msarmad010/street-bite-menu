@@ -38,6 +38,39 @@
   dots.forEach((d, i) => d.addEventListener("click", () => { show(i); start(); }));
   start();
 
+  /* ---------- Popular products row (uses the menu's own data and cart) ---------- */
+  const row = document.getElementById("picks-row");
+  if (row && typeof PRODUCTS !== "undefined") {
+    const PICKS = ["burgers-0", "wraps-0", "pizza-3", "sides-4", "wraps-1", "burgers-2", "sides-1", "pizza-9"];
+    const KIND = { burgers: "Burger", wraps: "Wrap", sides: "Side", pizza: "Pizza" };
+    row.innerHTML = PICKS.filter((id) => PRODUCTS[id]).map((id) => {
+      const p = PRODUCTS[id];
+      const price = p.sizes ? "from " + money(Math.min(...Object.values(p.sizes))) : money(p.price);
+      return `<article class="pick reveal">
+        <div class="pick-img"><img src="${imgURL(p.img, 400)}" alt="${p.name}" loading="lazy"></div>
+        <span class="pick-line" aria-hidden="true"></span>
+        <p class="pick-kind">${KIND[p.cat] || ""}${p.tag ? " · " + p.tag : ""}</p>
+        <h3>${p.name}</h3>
+        <p class="pick-price">${price}</p>
+        <button type="button" class="pick-add" data-id="${id}">Add To Cart</button>
+      </article>`;
+    }).join("");
+    row.querySelectorAll(".reveal").forEach((el) => { requestAnimationFrame(() => setTimeout(() => el.classList.add("in"), 50)); });
+    // adding here uses the same cart as the menu card below
+    row.addEventListener("click", (e) => {
+      const b = e.target.closest(".pick-add");
+      if (!b) return;
+      const card = document.querySelector(`.card[data-id="${b.dataset.id}"]`);
+      const btn = card && (card.querySelector('[data-act="add"]') || card.querySelector('[data-act="inc"]'));
+      if (btn) btn.click();
+      b.textContent = "Added ✓"; b.classList.add("done");
+      setTimeout(() => { b.textContent = "Add To Cart"; b.classList.remove("done"); }, 1400);
+    });
+    const step = () => row.clientWidth * 0.8;
+    document.getElementById("picks-prev").addEventListener("click", () => row.scrollBy({ left: -step(), behavior: "smooth" }));
+    document.getElementById("picks-next").addEventListener("click", () => row.scrollBy({ left: step(), behavior: "smooth" }));
+  }
+
   /* ---------- Smooth scrolling (like the first site) ---------- */
   if (!reduced && window.Lenis) {
     const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });

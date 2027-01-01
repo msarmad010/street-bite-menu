@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://images.pexels.com">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=15">
-  <link rel="stylesheet" href="theme.css?v=6">
+  <link rel="stylesheet" href="theme.css?v=7">
 </head>
 <body>
 
@@ -121,6 +121,24 @@
     </div>
   </section>
 
+  <!-- POPULAR PRODUCTS -->
+  <section class="picks" id="picks">
+    <div class="picks-in">
+      <div class="picks-head reveal">
+        <div>
+          <p class="script">Our Shop</p>
+          <h2>Our Delicious &amp; Tasty Favourites</h2>
+        </div>
+        <div class="picks-arrows">
+          <button type="button" id="picks-prev" aria-label="Previous favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" id="picks-next" aria-label="More favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="picks-row" id="picks-row"></div>
+    </div>
+  </section>
+
+  <div class="menu-zone">
   <!-- MENU INTRO + SEARCH -->
   <section class="welcome" id="menu">
     <p class="script reveal">Choose &amp; Order</p>
@@ -175,6 +193,7 @@
     </section>
     <p class="empty" id="empty" hidden>Nothing matches that search.</p>
   </main>
+  </div>
 
   <footer class="footer" id="contact">
     <svg class="wave wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c180 40 360 40 540 10s360-40 540-10 270 30 360 20V0H0z"/></svg>
@@ -282,6 +301,6 @@
   <script src="data.js?v=15"></script>
   <script src="script.js?v=16"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="fx.js?v=2" defer></script>
+  <script src="fx.js?v=3" defer></script>
 </body>
 </html>
