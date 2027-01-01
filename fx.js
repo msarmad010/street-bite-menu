@@ -76,7 +76,7 @@
     const prev = () => row.scrollLeft <= 4 ? row.scrollTo({ left: row.scrollWidth, behavior: "smooth" }) : row.scrollBy({ left: -cardW(), behavior: "smooth" });
     // auto-move to the next item every 5 seconds; pause while hovering or touching
     let auto, paused = false;
-    const startAuto = () => { clearInterval(auto); if (!reduced) auto = setInterval(() => { if (!paused && !document.hidden) next(); }, 5000); };
+    const startAuto = () => { clearInterval(auto); if (!reduced) auto = setInterval(() => { if (!paused && !document.hidden) next(); }, 3000); };
     document.getElementById("picks-prev").addEventListener("click", () => { prev(); startAuto(); });
     document.getElementById("picks-next").addEventListener("click", () => { next(); startAuto(); });
     row.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
@@ -84,6 +84,15 @@
     row.addEventListener("touchstart", () => { paused = true; clearTimeout(row._t); }, { passive: true });
     row.addEventListener("touchend", () => { row._t = setTimeout(() => (paused = false), 4000); }, { passive: true });
     startAuto();
+  }
+
+  /* ---------- "Our Kitchen": play its entrance when it comes into view ---------- */
+  const about = document.getElementById("about");
+  if (about) {
+    if (reduced) about.classList.add("play");
+    else new IntersectionObserver((list, obs) => list.forEach((e) => {
+      if (e.isIntersecting) { about.classList.add("play"); obs.disconnect(); }
+    }), { threshold: 0.3 }).observe(about);
   }
 
   /* ---------- Smooth scrolling (like the first site) ---------- */
