@@ -56,7 +56,7 @@
       </article>`;
     }).join("");
     const seen = new IntersectionObserver((list) => list.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+      if (e.isIntersecting) { const el = e.target; el.classList.add("in"); seen.unobserve(el); setTimeout(() => (el.style.transitionDelay = ""), 1500); }
     }), { threshold: 0.15 });
     row.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.1 + "s"; seen.observe(el); });
     // adding here uses the same cart as the menu card below
