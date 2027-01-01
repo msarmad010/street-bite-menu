@@ -272,3 +272,9 @@ html.has-cursor a, html.has-cursor button, html.has-cursor label, html.has-curso
 body.loading { overflow: hidden; }
 /* start the hero animation after the opening screen */
 body.loading .hero-content > * { animation-play-state: paused; }
+
+/* faint food-doodle pattern in the dark background (same as the flyer) */
+body, .tabs-wrap, .header { background-image: url("images/pattern.svg"); background-size: 220px 220px; }
+.topbar, .footer { background-image: url("images/pattern.svg"); background-size: 220px 220px; }
+.strip, .about, .card, .sheet, .loader { background-image: none; }
+body { background-attachment: fixed; }
