@@ -144,3 +144,27 @@
   document.addEventListener("pointerover", (e) => { if (e.target.closest(HOT)) ring.classList.add("hot"); });
   document.addEventListener("pointerout", (e) => { if (e.target.closest(HOT) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(HOT))) ring.classList.remove("hot"); });
 })();
+
+/* Online orders: 3 PM to 3 AM, Pakistan time. Outside those hours show a short message. */
+(function () {
+  var card = document.getElementById("hours-card");
+  var cartNote = document.getElementById("hours-cart");
+  if (!card || !cartNote) return;
+  var dismissed = false;
+  function pkHour() {
+    try {
+      return parseInt(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Karachi" }).format(new Date()), 10);
+    } catch (e) {
+      var d = new Date(); return (d.getUTCHours() + 5) % 24;
+    }
+  }
+  function check() {
+    var h = pkHour();
+    var closed = h >= 3 && h < 15;
+    cartNote.hidden = !closed;
+    card.hidden = !closed || dismissed;
+  }
+  document.getElementById("hours-x").addEventListener("click", function () { dismissed = true; card.hidden = true; });
+  check();
+  setInterval(check, 60000);
+})();

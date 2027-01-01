@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://images.pexels.com">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=15">
-  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=11">
 </head>
 <body>
 
@@ -282,6 +282,7 @@
     </div>
 
     <div class="sheet-foot">
+      <p class="hours-note" id="hours-cart" hidden>Online orders are taken from 3 PM to 3 AM. Right now, please call us on <a href="tel:+923034068782">0303 4068782</a>.</p>
       <div class="total-row"><span>Total</span><strong id="sheet-total">Rs 0</strong></div>
       <button type="button" class="send-btn" id="send-order">
         <span class="shine" aria-hidden="true"></span>
@@ -296,10 +297,23 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <aside class="hours-card" id="hours-card" role="status" hidden>
+    <button type="button" class="hours-x" id="hours-x" aria-label="Close message">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="hours-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    </span>
+    <div class="hours-text">
+      <b>We're taking calls only right now</b>
+      <span>Online orders are open from <strong>3 PM to 3 AM</strong>. Call us on <a href="tel:+923034068782">0303 4068782</a>.</span>
+    </div>
+  </aside>
+
   <!-- data.js must load before script.js -->
   <script src="data.js?v=16"></script>
   <script src="script.js?v=16"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="fx.js?v=8" defer></script>
+  <script src="fx.js?v=9" defer></script>
 </body>
 </html>
