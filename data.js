@@ -21,48 +21,48 @@ const SHOP = {
 };
 
 const DEALS = [
-  { name: "Solo Snack",    price: 580,  img: 36863577, items: ["1 Zinger Burger", "1 Fries", "Drink 300ml"] },
-  { name: "Pizza Buddy",   price: 950,  img: 803290, items: ["1 Zinger Burger", "1 Small Pizza", "Drink 300ml"] },
-  { name: "Zinger Duo",    price: 1150, img: 14537694, items: ["2 Zinger Burgers", "4 Nuggets", "Small Fries", "Drink 500ml"] },
-  { name: "Pizza Pair",    price: 1499, img: 2271196, items: ["2 Small Pizzas", "1 Zinger Burger", "Drink 500ml"] },
-  { name: "Squad Box",     price: 1899, img: 6941027,  items: ["3 Zinger Burgers", "1 Zinger Shawarma", "4 Nuggets", "Small Fries", "Drink 1.5 Litre"] },
-  { name: "Pizza Party",   price: 2199, img: 4109073,  items: ["1 Large Pizza", "1 Medium Pizza", "Drink 1.5 Litre"] },
-  { name: "Double Large",  price: 2299, img: 26575528, items: ["2 Large Pizzas", "Drink 1.5 Litre"] },
-  { name: "Mix Feast",     price: 2499, img: 6896379,  items: ["1 Medium Pizza", "1 Small Pizza", "3 Zinger Burgers", "Drink 1.5 Litre"] },
-  { name: "Zinger Squad",  price: 2499, img: 27668695, items: ["5 Zinger Burgers", "1 Paratha Roll", "1 Small Fries", "Drink 1.5 Litre"] },
-  { name: "Family Feast",  price: 3899, img: 8753755,  items: ["1 Family Pizza", "1 Large Pizza", "2 Zinger Burgers", "Drink 1.5 Litre"], featured: true }
+  { name: "Deal 1",       price: 580,  img: 36863577, items: ["1 Zinger Burger", "1 Fries", "Drink 300ml"] },
+  { name: "Deal 2",       price: 950,  img: 803290, items: ["1 Zinger Burger", "1 Small Pizza", "Drink 300ml"] },
+  { name: "Deal 3",       price: 1150, img: 14537694, items: ["2 Zinger Burgers", "4 Nuggets", "Small Fries", "Drink 500ml"] },
+  { name: "Deal 4",       price: 1499, img: 2271196, items: ["2 Small Pizzas", "1 Zinger Burger", "Drink 500ml"] },
+  { name: "Deal 5",       price: 1899, img: 6941027,  items: ["3 Zinger Burgers", "1 Zinger Shawarma", "4 Nuggets", "Small Fries", "Drink 1.5 Litre"] },
+  { name: "Deal 6",       price: 2199, img: 4109073,  items: ["1 Large Pizza", "1 Medium Pizza", "Drink 1.5 Litre"] },
+  { name: "Deal 7",       price: 2299, img: 26575528, items: ["2 Large Pizzas", "Drink 1.5 Litre"] },
+  { name: "Deal 8",       price: 2499, img: 6896379,  items: ["1 Medium Pizza", "1 Small Pizza", "3 Zinger Burgers", "Drink 1.5 Litre"] },
+  { name: "Deal 9",       price: 2499, img: 27668695, items: ["5 Zinger Burgers", "1 Paratha Roll", "1 Small Fries", "Drink 1.5 Litre"] },
+  { name: "Family Deal",  price: 3899, img: 8753755,  items: ["1 Family Pizza", "1 Large Pizza", "2 Zinger Burgers", "Drink 1.5 Litre"], featured: true }
 ];
 
 const BURGERS = [
+  { name: "Shami Burger",      price: 150, img: 11354334 },
+  { name: "Double Anda Shami", price: 200, img: 16962426 },
+  { name: "Chicken Burger",    price: 300, img: 11354334 },
+  { name: "Chapli Burger",     price: 320, img: 6896379 },
   { name: "Zinger Burger",     price: 350, img: 5474836, tag: "Bestseller" },
+  { name: "Pizza Burger",      price: 450, img: 7962694 },
   { name: "Weshi Burger",      price: 599, img: 6896379 },
   { name: "Mighty Burger",     price: 599, img: 8130752, note: "with cheese slice" },
-  { name: "Pizza Burger",      price: 450, img: 7962694 },
-  { name: "Grill Burger",      price: 599, img: 16962426 },
-  { name: "Shami Burger",      price: 150, img: 11354334 },
-  { name: "Chapli Burger",     price: 320, img: 6896379 },
-  { name: "Chicken Burger",    price: 300, img: 11354334 },
-  { name: "Double Anda Shami", price: 200, img: 16962426 }
+  { name: "Grill Burger",      price: 599, img: 16962426 }
 ];
 
 const WRAPS = [
-  { name: "Zingeratha",          price: 450, img: 18852568 },
-  { name: "Zinger Shawarma",     price: 350, img: 40262789 },
-  { name: "Tikka Boti Shawarma", price: 340, img: 18177332 },
-  { name: "Grill Wrap",          price: 599, img: 5779364 },
-  { name: "Tortilla Wrap",       price: 599, img: 28897047 },
+  { name: "Medium Shawarma",     price: 200, img: 18177332 },
   { name: "Large Shawarma",      price: 250, img: 40262789 },
-  { name: "Medium Shawarma",     price: 200, img: 18177332 }
+  { name: "Tikka Boti Shawarma", price: 340, img: 18177332 },
+  { name: "Zinger Shawarma",     price: 350, img: 40262789 },
+  { name: "Zingeratha",          price: 450, img: 18852568 },
+  { name: "Grill Wrap",          price: 599, img: 5779364 },
+  { name: "Tortilla Wrap",       price: 599, img: 28897047 }
 ];
 
 const SIDES = [
-  { name: "Hot Shots",     price: 599, img: 4061475,  note: "10 pcs" },
+  { name: "Fries",         sizes: { medium: 200, large: 300 }, img: 12946719 },
+  { name: "Chicken Wings", price: 250, img: 8862763,  note: "5 pcs" },
+  { name: "Nuggets",       price: 250, img: 10183543, note: "5 pcs" },
   { name: "Hot Shots",     price: 300, img: 4061475,  note: "5 pcs" },
   { name: "Chicken Wings", price: 499, img: 8862763,  note: "10 pcs" },
-  { name: "Chicken Wings", price: 250, img: 8862763,  note: "5 pcs" },
   { name: "Nuggets",       price: 499, img: 10183543, note: "10 pcs" },
-  { name: "Nuggets",       price: 250, img: 10183543, note: "5 pcs" },
-  { name: "Fries",         sizes: { medium: 200, large: 300 }, img: 12946719 },
+  { name: "Hot Shots",     price: 599, img: 4061475,  note: "10 pcs" },
   { name: "Loaded Fries",  price: 799, img: 8954208 }
 ];
 
