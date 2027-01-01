@@ -307,7 +307,7 @@ $("#search").addEventListener("input", () => {
 /* ---------- 8. Tabs + category buttons: jump and highlight ---------- */
 const tabs = $$(".tab");
 const sections = $$(".section");
-const navH = () => $(".tabs-wrap").offsetHeight;
+const navH = () => $(".tabs-wrap").offsetHeight + ($(".header") ? $(".header").offsetHeight : 0);
 let jumping = false;
 
 function setActive(id) {
@@ -325,7 +325,8 @@ function jumpTo(id) {
   if (!target || target.classList.contains("hidden")) return;
   setActive(id);
   jumping = true;
-  window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - navH() - 6 });
+  const top = target.getBoundingClientRect().top + scrollY - navH() - 6;
+  if (window.sbLenis) window.sbLenis.scrollTo(top, { duration: 1.2 }); else window.scrollTo({ top });
   clearTimeout(jumpTo.t);
   jumpTo.t = setTimeout(() => (jumping = false), 1200);
 }

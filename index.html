@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://images.pexels.com">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=15">
-  <link rel="stylesheet" href="theme.css?v=1">
+  <link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body>
 
@@ -58,7 +58,12 @@
 
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero-img" aria-hidden="true"></div>
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide on" style="background-image:url('https://images.pexels.com/photos/36863577/pexels-photo-36863577.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/5474836/pexels-photo-5474836.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/4109073/pexels-photo-4109073.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/40262789/pexels-photo-40262789.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+    </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
       <p class="script hero-kicker">Fresh &amp; Hot Every Day</p>
@@ -68,11 +73,9 @@
       </h1>
       <p class="hero-text">Zinger burgers, pizzas, shawarma, wraps and loaded fries, made to order in Lahore.</p>
       <div class="hero-btns">
-        <a href="#menu" class="hero-cta" id="hero-cta">View Menu
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="https://wa.me/923034068782" class="hero-ghost" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <a href="#menu" class="hero-cta" id="hero-cta">View Menu</a>
       </div>
+      <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
     <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c180 40 360 40 540 10s360-40 540-10 270 30 360 20v20H0z"/></svg>
   </section>
@@ -82,18 +85,20 @@
     <div class="strip-track">
       <span>Zinger Burgers</span><i>✦</i><span>Hot Pizzas</span><i>✦</i><span>Shawarma</span><i>✦</i><span>Wraps</span><i>✦</i><span>Loaded Fries</span><i>✦</i><span>Family Deals</span><i>✦</i>
       <span>Zinger Burgers</span><i>✦</i><span>Hot Pizzas</span><i>✦</i><span>Shawarma</span><i>✦</i><span>Wraps</span><i>✦</i><span>Loaded Fries</span><i>✦</i><span>Family Deals</span><i>✦</i>
+      <span>Zinger Burgers</span><i>✦</i><span>Hot Pizzas</span><i>✦</i><span>Shawarma</span><i>✦</i><span>Wraps</span><i>✦</i><span>Loaded Fries</span><i>✦</i><span>Family Deals</span><i>✦</i>
+      <span>Zinger Burgers</span><i>✦</i><span>Hot Pizzas</span><i>✦</i><span>Shawarma</span><i>✦</i><span>Wraps</span><i>✦</i><span>Loaded Fries</span><i>✦</i><span>Family Deals</span><i>✦</i>
     </div>
   </div>
 
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="about-in">
-      <div class="about-pics" aria-hidden="true">
+      <div class="about-pics reveal" aria-hidden="true">
         <img src="https://images.pexels.com/photos/5474836/pexels-photo-5474836.jpeg?auto=compress&cs=tinysrgb&w=700" alt="" loading="lazy" class="ap1">
         <img src="https://images.pexels.com/photos/4109073/pexels-photo-4109073.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy" class="ap2">
         <span class="about-badge"><b>Fresh</b>made to order</span>
       </div>
-      <div class="about-text">
+      <div class="about-text reveal">
         <p class="script">Our Kitchen</p>
         <h2>Street Food <span>Made Fresh</span></h2>
         <p>From crispy zinger burgers to loaded pizzas and rolled shawarma, every order is cooked when you ask for it. Pick your food here, send the order on WhatsApp, and we'll have it ready.</p>
@@ -108,8 +113,8 @@
 
   <!-- MENU INTRO + SEARCH -->
   <section class="welcome" id="menu">
-    <p class="script">Choose &amp; Order</p>
-    <h2>Our <span>Menu</span></h2>
+    <p class="script reveal">Choose &amp; Order</p>
+    <h2 class="reveal">Our <span>Menu</span></h2>
     <span class="orn" aria-hidden="true"></span>
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -131,7 +136,7 @@
 
   <main>
     <section id="deals" class="section">
-      <h2 class="banner"><small class="script">Save More</small><span>Deals</span></h2>
+      <h2 class="banner reveal"><small class="script">Save More</small><span>Deals</span></h2>
       <div class="carousel-wrap">
         <button type="button" class="car-btn prev" id="deals-prev" aria-label="Previous deals">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -143,19 +148,19 @@
       </div>
     </section>
     <section id="burgers" class="section">
-      <h2 class="banner"><small class="script">Juicy &amp; Crispy</small><span>Burgers</span></h2>
+      <h2 class="banner reveal"><small class="script">Juicy &amp; Crispy</small><span>Burgers</span></h2>
       <div class="grid" id="burgers-list"></div>
     </section>
     <section id="wraps" class="section">
-      <h2 class="banner"><small class="script">Rolled Fresh</small><span>Wraps &amp; Shawarma</span></h2>
+      <h2 class="banner reveal"><small class="script">Rolled Fresh</small><span>Wraps &amp; Shawarma</span></h2>
       <div class="grid" id="wraps-list"></div>
     </section>
     <section id="sides" class="section">
-      <h2 class="banner"><small class="script">Add a Side</small><span>Sides</span></h2>
+      <h2 class="banner reveal"><small class="script">Add a Side</small><span>Sides</span></h2>
       <div class="grid" id="sides-list"></div>
     </section>
     <section id="pizza" class="section">
-      <h2 class="banner"><small class="script">Straight From the Oven</small><span>Pizzas</span></h2>
+      <h2 class="banner reveal"><small class="script">Straight From the Oven</small><span>Pizzas</span></h2>
       <div class="grid" id="pizza-list"></div>
     </section>
     <p class="empty" id="empty" hidden>Nothing matches that search.</p>
@@ -164,24 +169,24 @@
   <footer class="footer" id="contact">
     <svg class="wave wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c180 40 360 40 540 10s360-40 540-10 270 30 360 20V0H0z"/></svg>
     <div class="foot-in">
-      <div class="foot-col">
+      <div class="foot-col reveal">
         <div class="logo foot-logo" aria-hidden="true">
           <svg class="logo-mark" viewBox="0 0 48 48"><path d="M8 22a16 12 0 0 1 32 0z"/><rect x="6" y="25" width="36" height="4" rx="2"/><path d="M8 32h32v1a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7z"/></svg>
           <span class="logo-text"><b>The Street</b><b>Bite</b></span>
         </div>
         <p>Burgers, pizza, shawarma, wraps and fries. Order online and send it to us on WhatsApp.</p>
       </div>
-      <div class="foot-col">
+      <div class="foot-col reveal">
         <h3>Visit Us</h3>
         <p id="shop-address"></p>
         <p id="shop-hours" hidden></p>
       </div>
-      <div class="foot-col">
+      <div class="foot-col reveal">
         <h3>Order</h3>
         <p><a href="tel:+923034068782">Call 0303 4068782</a></p>
         <p><a href="https://wa.me/923034068782" target="_blank" rel="noopener">WhatsApp 0303 4068782</a></p>
       </div>
-      <div class="foot-col">
+      <div class="foot-col reveal">
         <h3>How to Order</h3>
         <ol class="steps"><li>Add food to your cart</li><li>Choose delivery, takeaway or dine-in</li><li>Send the order on WhatsApp</li></ol>
       </div>
@@ -208,7 +213,7 @@
 
   <!-- CART SHEET -->
   <div class="sheet-backdrop" id="backdrop" hidden></div>
-  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <section class="sheet" data-lenis-prevent id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
     <div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head">
       <h2 id="sheet-title">Your Cart</h2>
@@ -258,10 +263,15 @@
     </div>
   </section>
 
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- data.js must load before script.js -->
   <script src="data.js?v=15"></script>
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="fx.js?v=1" defer></script>
 </body>
 </html>
