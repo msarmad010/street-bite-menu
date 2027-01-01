@@ -55,7 +55,10 @@
         <button type="button" class="pick-add" data-id="${id}">Add To Cart</button>
       </article>`;
     }).join("");
-    row.querySelectorAll(".reveal").forEach((el) => { requestAnimationFrame(() => setTimeout(() => el.classList.add("in"), 50)); });
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    row.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.1 + "s"; seen.observe(el); });
     // adding here uses the same cart as the menu card below
     row.addEventListener("click", (e) => {
       const b = e.target.closest(".pick-add");
