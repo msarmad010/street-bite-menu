@@ -8,6 +8,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const money = (n) => "Rs " + n.toLocaleString("en-PK");
 const SIZE_LABEL = { small: "Small", medium: "Medium", large: "Large", family: "Family" };
+const sizeLabel = (s) => SIZE_LABEL[s] || s;   // other sizes (e.g. "5 pcs") show as written
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* A number = a Pexels photo; text = your own image file */
@@ -55,7 +56,7 @@ function lineName(p) {
 
 /* ---------- 2. Cart (saved on the phone so it survives a refresh) ---------- */
 let cart = {};
-try { cart = JSON.parse(localStorage.getItem("sb-cart-v2") || "{}"); } catch (e) { cart = {}; }
+try { cart = JSON.parse(localStorage.getItem("sb-cart-v3") || "{}"); } catch (e) { cart = {}; }
 Object.keys(cart).forEach((k) => { // drop items that left the menu; refresh prices
   const [id, size] = k.split("|");
   const p = PRODUCTS[id];
@@ -68,12 +69,12 @@ const qtyOf = (k) => (cart[k] ? cart[k].qty : 0);
 const cartCount = () => Object.values(cart).reduce((a, l) => a + l.qty, 0);
 const cartTotal = () => Object.values(cart).reduce((a, l) => a + l.qty * l.price, 0);
 
-function save() { try { localStorage.setItem("sb-cart-v2", JSON.stringify(cart)); } catch (e) {} }
+function save() { try { localStorage.setItem("sb-cart-v3", JSON.stringify(cart)); } catch (e) {} }
 
 function setQty(p, size, qty) {
   const k = keyOf(p, size);
   if (qty <= 0) delete cart[k];
-  else cart[k] = { qty, price: size ? p.sizes[size] : p.price, name: lineName(p), size: size ? SIZE_LABEL[size] : "", img: p.img };
+  else cart[k] = { qty, price: size ? p.sizes[size] : p.price, name: lineName(p), size: size ? sizeLabel(size) : "", img: p.img };
   save();
   refreshCard(p);
   refreshCart();
@@ -109,7 +110,7 @@ function cardHTML(p) {
       <h3>${p.name}</h3>
       ${desc ? `<p class="desc">${desc}</p>` : ""}
       ${p.sizes ? `<div class="sizes" role="group" aria-label="Choose size">${Object.keys(p.sizes).map((s) =>
-        `<button type="button" class="size" data-size="${s}" aria-pressed="${s === p.selected}">${SIZE_LABEL[s]}</button>`).join("")}</div>` : ""}
+        `<button type="button" class="size" data-size="${s}" aria-pressed="${s === p.selected}">${sizeLabel(s)}</button>`).join("")}</div>` : ""}
       <p class="price">${money(price)}</p>
       <div class="ctrl">${controlHTML(p)}</div>
     </div>
@@ -142,7 +143,7 @@ $("main").addEventListener("click", (e) => {
     ripple(btn, e);
     flyToCart(btn);
     setQty(p, p.selected, q + 1);
-    toast(`Added ${p.name}${p.selected ? " (" + SIZE_LABEL[p.selected] + ")" : ""}`);
+    toast(`Added ${p.name}${p.selected ? " (" + sizeLabel(p.selected) + ")" : ""}`);
     $(".ctrl [data-act='inc']", card)?.focus();
   }
   if (btn.dataset.act === "dec") {

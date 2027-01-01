@@ -57,12 +57,9 @@ const WRAPS = [
 
 const SIDES = [
   { name: "Fries",         sizes: { medium: 200, large: 300 }, img: 12946719 },
-  { name: "Chicken Wings", price: 250, img: 8862763,  note: "5 pcs" },
-  { name: "Nuggets",       price: 250, img: 10183543, note: "5 pcs" },
-  { name: "Hot Shots",     price: 300, img: 4061475,  note: "5 pcs" },
-  { name: "Chicken Wings", price: 499, img: 8862763,  note: "10 pcs" },
-  { name: "Nuggets",       price: 499, img: 10183543, note: "10 pcs" },
-  { name: "Hot Shots",     price: 599, img: 4061475,  note: "10 pcs" },
+  { name: "Chicken Wings", sizes: { "5 pcs": 250, "10 pcs": 499 }, img: 8862763 },
+  { name: "Nuggets",       sizes: { "5 pcs": 250, "10 pcs": 499 }, img: 10183543 },
+  { name: "Hot Shots",     sizes: { "5 pcs": 300, "10 pcs": 599 }, img: 4061475 },
   { name: "Loaded Fries",  price: 799, img: 8954208 }
 ];
 

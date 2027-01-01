@@ -41,7 +41,7 @@
   /* ---------- Popular products row (uses the menu's own data and cart) ---------- */
   const row = document.getElementById("picks-row");
   if (row && typeof PRODUCTS !== "undefined") {
-    const PICKS = ["burgers-4", "wraps-4", "pizza-3", "sides-7", "wraps-3", "burgers-7", "sides-4", "pizza-6"];
+    const PICKS = ["burgers-4", "wraps-4", "pizza-3", "sides-4", "wraps-3", "burgers-7", "sides-1", "pizza-6"];
     const KIND = { burgers: "Burger", wraps: "Wrap", sides: "Side", pizza: "Pizza" };
     row.innerHTML = PICKS.filter((id) => PRODUCTS[id]).map((id) => {
       const p = PRODUCTS[id];
