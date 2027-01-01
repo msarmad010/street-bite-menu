@@ -233,3 +233,42 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 }
 /* while the cart is open, show messages at the top so they don't cover the Send button */
 body.locked .toast { top: calc(16px + env(safe-area-inset-top)); bottom: auto; }
+
+/* ============ v3: lighter background, centred badge, normal cursor visible ============ */
+:root { --bg: #1b201e; --panel: #252b28; --line: #343c38; }
+.topbar { background: #141816; }
+.header { background: rgba(27, 32, 30, .92); }
+.tabs-wrap { background: rgba(27, 32, 30, .94); }
+.footer { background: #141816; }
+.hero-shade { background: radial-gradient(ellipse at center, rgba(20,24,22,.45) 0%, rgba(20,24,22,.7) 70%), linear-gradient(180deg, rgba(20,24,22,.15), rgba(20,24,22,.5)); }
+
+.about-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 10px; }
+.about-badge b { line-height: 1.1; }
+
+html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor label, html.has-cursor .hero-dots i { cursor: auto; }
+html.has-cursor a, html.has-cursor button, html.has-cursor label, html.has-cursor .hero-dots i { cursor: pointer; }
+
+/* opening screen: logo and name pop in, then the screen fades away */
+.loader {
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: var(--bg);
+  animation: loaderAuto .6s ease 3.2s forwards; /* safety: hides itself even if scripts fail */
+}
+.loader.done { opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+@keyframes loaderAuto { to { opacity: 0; visibility: hidden; } }
+.loader-in { text-align: center; }
+.loader-mark { width: 64px; height: 64px; fill: var(--yellow); animation: popIn .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+.loader-script { margin: 10px 0 0; font-family: var(--script); color: var(--yellow); font-size: 30px; animation: fadeUp .8s cubic-bezier(.16, 1, .3, 1) .25s both; }
+.loader-name { margin: 2px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(36px, 9vw, 64px); color: var(--text); }
+.loader-name span { display: inline-block; animation: popIn .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+.loader-name span:nth-child(1) { animation-delay: .4s; }
+.loader-name span:nth-child(2) { animation-delay: .55s; }
+.loader-name span:nth-child(3) { animation-delay: .7s; }
+.loader-name .g { color: var(--yellow); }
+.loader-bar { display: block; width: 160px; height: 2px; margin: 22px auto 0; background: var(--line); overflow: hidden; border-radius: 2px; }
+.loader-bar i { display: block; height: 100%; background: var(--yellow); animation: loadBar 1.6s cubic-bezier(.65, 0, .35, 1) .3s both; }
+@keyframes popIn { from { opacity: 0; transform: scale(.4) translateY(20px); } 60% { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
+@keyframes loadBar { from { width: 0; } to { width: 100%; } }
+body.loading { overflow: hidden; }
+/* start the hero animation after the opening screen */
+body.loading .hero-content > * { animation-play-state: paused; }

@@ -6,6 +6,25 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Opening screen: show the name, then fade away ---------- */
+  const loader = document.getElementById("loader");
+  if (loader) {
+    document.body.classList.add("loading");
+    const t0 = performance.now();
+    let finished = false;
+    const finish = () => {
+      if (finished) return; finished = true;
+      const wait = Math.max(0, (reduced ? 300 : 2000) - (performance.now() - t0));
+      setTimeout(() => {
+        loader.classList.add("done");
+        document.body.classList.remove("loading");
+        setTimeout(() => loader.remove(), 900);
+      }, wait);
+    };
+    if (document.readyState === "complete") finish(); else addEventListener("load", finish, { once: true });
+    setTimeout(finish, 3000); // never wait longer than this, even on slow networks
+  }
+
   /* ---------- Hero slideshow: fade between photos every 5 seconds ---------- */
   const slides = [...document.querySelectorAll(".hero-slide")];
   const dots = [...document.querySelectorAll(".hero-dots i")];
