@@ -55,10 +55,21 @@
         <button type="button" class="pick-add" data-id="${id}">Add To Cart</button>
       </article>`;
     }).join("");
-    const seen = new IntersectionObserver((list) => list.forEach((e) => {
-      if (e.isIntersecting) { const el = e.target; el.classList.add("in"); seen.unobserve(el); setTimeout(() => (el.style.transitionDelay = ""), 1500); }
-    }), { threshold: 0.15 });
-    row.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.1 + "s"; seen.observe(el); });
+    // reveal the whole row together: every card rises straight up, left to right, then the auto-slide starts
+    let revealed = false;
+    const revealRow = () => {
+      if (revealed) return; revealed = true;
+      const box = row.getBoundingClientRect();
+      let n = 0;
+      row.querySelectorAll(".pick").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const visible = r.right > box.left + 4 && r.left < box.right - 4;
+        el.style.transitionDelay = visible ? (n++ * 0.12) + "s" : "0s";
+        el.classList.add("in");
+        setTimeout(() => (el.style.transitionDelay = ""), 1600);
+      });
+      setTimeout(startAuto, reduced ? 0 : 1800);
+    };
     // adding here uses the same cart as the menu card below
     row.addEventListener("click", (e) => {
       const b = e.target.closest(".pick-add");
@@ -83,7 +94,10 @@
     row.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") paused = false; });
     row.addEventListener("touchstart", () => { paused = true; clearTimeout(row._t); }, { passive: true });
     row.addEventListener("touchend", () => { row._t = setTimeout(() => (paused = false), 4000); }, { passive: true });
-    startAuto();
+    if (reduced || !("IntersectionObserver" in window)) revealRow();
+    else new IntersectionObserver((list, obs) => list.forEach((e) => {
+      if (e.isIntersecting) { obs.disconnect(); revealRow(); }
+    }), { threshold: 0.2 }).observe(row);
   }
 
   /* ---------- "Our Kitchen": play its entrance when it comes into view ---------- */
