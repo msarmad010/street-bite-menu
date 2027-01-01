@@ -429,3 +429,10 @@ body, .tabs-wrap, .header, .topbar, .footer { background-image: none; }
 .send-btn.is-closed { background: #cfc8bb; color: #5d584f; box-shadow: none; cursor: not-allowed; }
 .send-btn.is-closed .shine { display: none; }
 @media (prefers-reduced-motion: reduce) { .hours-pop, .hours-box { animation: none; } }
+
+/* v13 — bitten "Bite" in the logo text */
+.logo-text b:last-child, .loader-name .g {
+  -webkit-mask: url(images/bite.svg) right -0.12em top 0.12em / .62em .62em no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: url(images/bite.svg) right -0.12em top 0.12em / .62em .62em no-repeat exclude, linear-gradient(#000 0 0);
+}
