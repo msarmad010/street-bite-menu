@@ -392,3 +392,11 @@ body, .tabs-wrap, .header, .topbar, .footer { background-image: none; }
   #about .ap1, #about .ap2, #about .about-badge, #about .about-text .script, #about .about-text h2 .w,
   #about .about-text > p:not(.script), #about .feats li { opacity: 1; }
 }
+
+/* v10 — card rows: swipe sideways only, no small up/down scroll */
+.carousel, .picks-row { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.carousel { padding-bottom: 36px; margin-bottom: -26px; }
+.picks-row { padding-bottom: 36px; margin-bottom: -26px; }
+/* search box never wider than the screen */
+.search { max-width: 100%; box-sizing: border-box; }
+.search input { min-width: 0; width: 100%; }
