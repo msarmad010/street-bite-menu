@@ -34,43 +34,46 @@ const DEALS = [
 ];
 
 const BURGERS = [
-  { name: "Zinger Burger",  price: 399, img: 5474836, tag: "Bestseller" },
-  { name: "Weshi Burger",   price: 599, img: 6896379 },
-  { name: "Mighty Burger",  price: 699, img: 8130752, note: "with cheese slice" },
-  { name: "Pizza Burger",   price: 599, img: 7962694 },
-  { name: "Grill Burger",   price: 599, img: 16962426 },
-  { name: "Fish Burger",    price: 499, img: 11354334 },
-  { name: "Chapli Burger",  price: 320, img: 6896379 },
-  { name: "Chicken Burger", price: 300, img: 11354334 }
+  { name: "Zinger Burger",     price: 350, img: 5474836, tag: "Bestseller" },
+  { name: "Weshi Burger",      price: 599, img: 6896379 },
+  { name: "Mighty Burger",     price: 599, img: 8130752, note: "with cheese slice" },
+  { name: "Pizza Burger",      price: 450, img: 7962694 },
+  { name: "Grill Burger",      price: 599, img: 16962426 },
+  { name: "Shami Burger",      price: 150, img: 11354334 },
+  { name: "Chapli Burger",     price: 320, img: 6896379 },
+  { name: "Chicken Burger",    price: 300, img: 11354334 },
+  { name: "Double Anda Shami", price: 200, img: 16962426 }
 ];
 
 const WRAPS = [
   { name: "Zingeratha",          price: 450, img: 18852568 },
-  { name: "Zinger Shawarma",     price: 370, img: 40262789 },
+  { name: "Zinger Shawarma",     price: 350, img: 40262789 },
   { name: "Tikka Boti Shawarma", price: 340, img: 18177332 },
   { name: "Grill Wrap",          price: 599, img: 5779364 },
-  { name: "Tortilla Wrap",       price: 599, img: 28897047 }
+  { name: "Tortilla Wrap",       price: 599, img: 28897047 },
+  { name: "Large Shawarma",      price: 250, img: 40262789 },
+  { name: "Medium Shawarma",     price: 200, img: 18177332 }
 ];
 
 const SIDES = [
   { name: "Hot Shots",     price: 599, img: 4061475,  note: "10 pcs" },
-  { name: "Chicken Wings", price: 499, img: 8862763,  note: "6 pcs" },
+  { name: "Hot Shots",     price: 300, img: 4061475,  note: "5 pcs" },
+  { name: "Chicken Wings", price: 499, img: 8862763,  note: "10 pcs" },
+  { name: "Chicken Wings", price: 250, img: 8862763,  note: "5 pcs" },
   { name: "Nuggets",       price: 499, img: 10183543, note: "10 pcs" },
-  { name: "Fries",         sizes: { medium: 250, large: 350 }, img: 12946719 },
-  { name: "Loaded Fries",  price: 700, img: 8954208 },
-  { name: "Loaded Fries",  price: 799, img: 12946720, note: "with cheese" }
+  { name: "Nuggets",       price: 250, img: 10183543, note: "5 pcs" },
+  { name: "Fries",         sizes: { medium: 200, large: 300 }, img: 12946719 },
+  { name: "Loaded Fries",  price: 799, img: 8954208 }
 ];
 
 /* Pizza prices by size. Use null when a size is not available. */
 const PIZZAS = [
-  { name: "Chicken Fajita",       img: 8753755,  small: 549,  medium: 899,  large: 1299, family: 1799 },
-  { name: "Chicken Tikka",        img: 26575528, small: 549,  medium: 899,  large: 1299, family: 1799 },
-  { name: "Chicken Supreme",      img: 803290,   small: 599,  medium: 899,  large: 1399, family: 1899 },
-  { name: "Malai Boti",           img: 2271196,  small: 599,  medium: 950,  large: 1399, family: 1899 },
-  { name: "Kabab Pizza",          img: 3682837,  small: null, medium: 999,  large: 1599, family: 2200 },
-  { name: "Lasagna Pizza",        img: 11710526, small: null, medium: 999,  large: 1600, family: 1999 },
-  { name: "Crown Crust",          img: 26575528, small: null, medium: 1099, large: 1499, family: 2100 },
-  { name: "Beef Pepperoni",       img: 4109073,  small: null, medium: 1199, large: 1599, family: 2499 },
-  { name: "Kabab Crust",          img: 11710526, small: null, medium: 1200, large: 1600, family: 2200 },
-  { name: "Extreme Double Layer", img: 803290,   small: null, medium: 1500, large: 2300, family: 3000, tag: "Hot" }
+  { name: "Chicken Fajita",   img: 8753755,  small: 499,  medium: 899,  large: 1299, family: 1799 },
+  { name: "Chicken Tikka",    img: 26575528, small: 499,  medium: 899,  large: 1299, family: 1799 },
+  { name: "Chicken Supreme",  img: 803290,   small: 499,  medium: 899,  large: 1399, family: 1899 },
+  { name: "Malai Boti",       img: 2271196,  small: 549,  medium: 950,  large: 1399, family: 1899 },
+  { name: "Kabab Pizza",      img: 3682837,  small: null, medium: 1050, large: 1599, family: 2200 },
+  { name: "Lasagna Pizza",    img: 11710526, small: null, medium: 1050, large: 1600, family: 2200 },
+  { name: "Crown Crust",      img: 4109073,  small: null, medium: 1050, large: 1499, family: 2200, tag: "Hot" },
+  { name: "Kabab Crust",      img: 11710526, small: null, medium: 1050, large: 1599, family: 2200 }
 ];
