@@ -321,3 +321,46 @@ body, .tabs-wrap, .header, .topbar, .footer { background-image: none; }
 .menu-zone .card:hover { border-color: var(--yellow); }
 .footer { margin-top: 0; }
 .footer .wave-top { fill: #f6f1e8; }
+
+/* ============ v6: white menu cards to match favourites, smaller cards on phones ============ */
+.menu-zone .card { background: #fff; color: var(--ink); border: 1px solid #ece4d6; box-shadow: 0 24px 40px -30px rgba(40, 28, 10, .45); }
+.menu-zone .card:hover { border-color: var(--yellow); box-shadow: 0 30px 50px -30px rgba(40, 28, 10, .6); }
+.menu-zone .card.in-cart { box-shadow: 0 0 0 2px var(--yellow), 0 24px 40px -30px rgba(40, 28, 10, .45); }
+.menu-zone .card h3 { color: var(--ink); }
+.menu-zone .card .desc { color: #7a7266; }
+.menu-zone .card .price { color: var(--yellow-dark); }
+.menu-zone .size { border-color: #e2d8c7; color: var(--ink); background: #fff; }
+.menu-zone .size[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: #fff; }
+.menu-zone .add { border-color: var(--yellow); color: var(--yellow-dark); background: transparent; }
+.menu-zone .add:hover { background: var(--yellow); color: #fff; }
+.menu-zone .stepper { background: var(--yellow); color: #fff; }
+.menu-zone .stepper button { color: #fff; }
+.menu-zone .card.featured { background: #fffaf0; border-color: var(--yellow); }
+.menu-zone .card.featured .add { background: var(--yellow); color: #fff; }
+.menu-zone .card-media .name-over { background: linear-gradient(180deg, rgba(0,0,0,.6), transparent); }
+
+@media (max-width: 699px) {
+  /* menu cards */
+  .grid { gap: 10px; }
+  .card-media { aspect-ratio: 1 / .72; }
+  .card-body { padding: 10px 10px 10px; gap: 4px; }
+  .card h3 { font-size: 14px; }
+  .card .desc { font-size: 11.5px; }
+  .card .price { font-size: 16px; }
+  .size { min-height: 30px; padding: 0 8px; font-size: 11px; }
+  .add, .stepper { min-height: 40px; font-size: 13px; }
+  .stepper button { width: 40px; height: 40px; }
+  .ctrl { margin-top: 6px; }
+  .carousel { grid-auto-columns: minmax(200px, 62%); gap: 12px; }
+  /* favourites */
+  .picks { padding: 56px 16px 64px; }
+  .picks-head { margin-bottom: 10px; }
+  .picks-arrows button { width: 44px; height: 44px; }
+  .picks-row { grid-auto-columns: minmax(180px, 56%); gap: 14px; padding-top: 64px; }
+  .pick { padding: 0 14px 18px; }
+  .pick-img { width: 118px; height: 118px; margin-top: -52px; border-width: 5px; }
+  .pick-line { margin: 16px auto 10px; }
+  .pick h3 { font-size: 15px; }
+  .pick-price { font-size: 15px; margin-top: 6px; }
+  .pick-add { min-height: 38px; padding: 0 16px; font-size: 13px; margin-top: 12px; }
+}

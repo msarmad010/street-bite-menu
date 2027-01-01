@@ -69,9 +69,21 @@
       b.textContent = "Added ✓"; b.classList.add("done");
       setTimeout(() => { b.textContent = "Add To Cart"; b.classList.remove("done"); }, 1400);
     });
-    const step = () => row.clientWidth * 0.8;
-    document.getElementById("picks-prev").addEventListener("click", () => row.scrollBy({ left: -step(), behavior: "smooth" }));
-    document.getElementById("picks-next").addEventListener("click", () => row.scrollBy({ left: step(), behavior: "smooth" }));
+    // move one card at a time; wrap around at the ends
+    const cardW = () => { const c = row.querySelector(".pick"); return c ? c.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0) : row.clientWidth; };
+    const atEnd = () => row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    const next = () => atEnd() ? row.scrollTo({ left: 0, behavior: "smooth" }) : row.scrollBy({ left: cardW(), behavior: "smooth" });
+    const prev = () => row.scrollLeft <= 4 ? row.scrollTo({ left: row.scrollWidth, behavior: "smooth" }) : row.scrollBy({ left: -cardW(), behavior: "smooth" });
+    // auto-move to the next item every 5 seconds; pause while hovering or touching
+    let auto, paused = false;
+    const startAuto = () => { clearInterval(auto); if (!reduced) auto = setInterval(() => { if (!paused && !document.hidden) next(); }, 5000); };
+    document.getElementById("picks-prev").addEventListener("click", () => { prev(); startAuto(); });
+    document.getElementById("picks-next").addEventListener("click", () => { next(); startAuto(); });
+    row.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
+    row.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") paused = false; });
+    row.addEventListener("touchstart", () => { paused = true; clearTimeout(row._t); }, { passive: true });
+    row.addEventListener("touchend", () => { row._t = setTimeout(() => (paused = false), 4000); }, { passive: true });
+    startAuto();
   }
 
   /* ---------- Smooth scrolling (like the first site) ---------- */
