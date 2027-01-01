@@ -164,7 +164,7 @@ function refreshCart() {
   $("#sheet-total").textContent = money(total);
   $("#cart-empty").hidden = !!n;
   $("#order-form").hidden = !n;
-  $("#send-order").disabled = !n;
+  $("#send-order").disabled = !n || window.sbOrdersClosed === true;
   $("#clear-cart").hidden = !n;
   $("#cart-lines").innerHTML = Object.entries(cart).map(([k, l]) => `
     <div class="line" data-key="${k}">
@@ -242,6 +242,7 @@ $$(".field input, .field textarea").forEach((el) => el.addEventListener("input",
 
 /* ---------- 6. Send the order to WhatsApp ---------- */
 $("#send-order").addEventListener("click", () => {
+  if (window.sbOrdersClosed === true) return;
   const type = $("input[name=type]:checked").value;
   const name = $("#f-name").value.trim();
   const address = $("#f-address").value.trim();

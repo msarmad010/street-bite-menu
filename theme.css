@@ -401,33 +401,31 @@ body, .tabs-wrap, .header, .topbar, .footer { background-image: none; }
 .search { max-width: 100%; box-sizing: border-box; }
 .search input { min-width: 0; width: 100%; }
 
-/* v11 — online order hours (3 PM to 3 AM, Pakistan time) */
-.hours-card {
-  position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60;
-  width: min(360px, calc(100vw - 110px)); box-sizing: border-box;
-  display: flex; align-items: flex-start; gap: 12px; padding: 14px 40px 14px 14px;
-  background: var(--panel); color: var(--cream); border: 1px solid rgba(201,160,99,.45);
-  border-radius: 16px; box-shadow: 0 22px 40px -18px rgba(0,0,0,.7);
-  font-size: 13px; line-height: 1.45;
-  animation: hoursIn .5s cubic-bezier(.2,.7,.2,1) both;
-}
-.hours-card[hidden] { display: none; }
-@keyframes hoursIn { from { opacity: 0; transform: translateY(14px); } }
-.hours-icon { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(201,160,99,.15); }
-.hours-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--yellow); stroke-width: 2; stroke-linecap: round; }
-.hours-text { display: flex; flex-direction: column; gap: 2px; }
-.hours-text b { font-family: "Libre Baskerville", serif; font-size: 14px; color: var(--cream); }
-.hours-text span { color: #cfc9bd; }
-.hours-text strong { color: var(--yellow); font-weight: 600; }
-.hours-card a { color: var(--yellow); font-weight: 600; text-decoration: none; white-space: nowrap; }
-.hours-note a { color: #8a6a36; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.hours-card a:hover, .hours-note a:hover { text-decoration: underline; }
-.hours-x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #a9a59c; cursor: pointer; display: grid; place-items: center; }
+/* v12 — online order hours (3 PM to 3 AM, Pakistan time): centred popup + cart note */
+.hours-pop { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(10,12,11,.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: hoursFade .35s ease both; }
+.hours-pop[hidden] { display: none; }
+.hours-box { position: relative; width: min(400px, 100%); box-sizing: border-box; padding: 34px 28px 26px; border-radius: 22px; text-align: center; background: var(--panel); color: var(--cream); border: 1px solid rgba(201,160,99,.45); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); animation: hoursIn .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes hoursFade { from { opacity: 0; } }
+@keyframes hoursIn { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+.hours-icon { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: rgba(201,160,99,.14); border: 1px solid rgba(201,160,99,.4); }
+.hours-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--yellow); stroke-width: 1.8; stroke-linecap: round; }
+.hours-kicker { display: block; font-family: "Great Vibes", cursive; font-size: 26px; line-height: 1.1; color: var(--yellow); }
+.hours-box h2 { margin: 4px 0 10px; font-family: "Libre Baskerville", serif; font-size: 22px; line-height: 1.35; color: var(--cream); }
+.hours-box h2 span { color: var(--yellow); white-space: nowrap; }
+.hours-box p { margin: 0 0 22px; font-size: 14px; line-height: 1.6; color: #cfc9bd; }
+.hours-actions { display: flex; flex-direction: column; gap: 10px; }
+.hours-call, .hours-browse { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; border-radius: 99px; font: 600 15px var(--font); text-decoration: none; cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.hours-call { background: var(--yellow); color: #1b201e; border: 0; }
+.hours-call:hover { background: #e0c08a; transform: translateY(-1px); }
+.hours-call svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.hours-browse { background: transparent; color: var(--cream); border: 1px solid rgba(201,160,99,.5); }
+.hours-browse:hover { border-color: var(--yellow); color: #e0c08a; }
+.hours-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #a9a59c; cursor: pointer; display: grid; place-items: center; }
 .hours-x:hover { background: rgba(255,255,255,.06); color: var(--cream); }
-.hours-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.hours-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .hours-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #f6efe2; border: 1px solid #e2d3b6; color: #3d3a34; font-size: 13px; line-height: 1.45; }
-body.locked .hours-card { display: none; }
-@media (prefers-reduced-motion: reduce) { .hours-card { animation: none; } }
-@media (max-width: 700px) {
-  .hours-card { left: 12px; right: 12px; width: auto; bottom: calc(92px + env(safe-area-inset-bottom)); }
-}
+.hours-note a { color: #8a6a36; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.hours-note a:hover { text-decoration: underline; }
+.send-btn.is-closed { background: #cfc8bb; color: #5d584f; box-shadow: none; cursor: not-allowed; }
+.send-btn.is-closed .shine { display: none; }
+@media (prefers-reduced-motion: reduce) { .hours-pop, .hours-box { animation: none; } }

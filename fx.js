@@ -145,26 +145,56 @@
   document.addEventListener("pointerout", (e) => { if (e.target.closest(HOT) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(HOT))) ring.classList.remove("hot"); });
 })();
 
-/* Online orders: 3 PM to 3 AM, Pakistan time. Outside those hours show a short message. */
+/* Online orders: 3 PM to 3 AM, Pakistan time. Outside those hours: centred message, WhatsApp send switched off. */
 (function () {
-  var card = document.getElementById("hours-card");
+  var pop = document.getElementById("hours-card");
   var cartNote = document.getElementById("hours-cart");
-  if (!card || !cartNote) return;
-  var dismissed = false;
+  var send = document.getElementById("send-order");
+  if (!pop || !cartNote || !send) return;
+  var label = send.querySelector(".send-label");
+  var shown = false, lastFocus = null;
   function pkHour() {
     try {
       return parseInt(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Karachi" }).format(new Date()), 10);
     } catch (e) {
-      var d = new Date(); return (d.getUTCHours() + 5) % 24;
+      return (new Date().getUTCHours() + 5) % 24;
     }
+  }
+  function closePop() {
+    pop.hidden = true;
+    document.removeEventListener("keydown", onKey);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function onKey(e) {
+    if (e.key === "Escape") closePop();
+    if (e.key === "Tab") {
+      var f = pop.querySelectorAll("a[href], button");
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function openPop() {
+    lastFocus = document.activeElement;
+    pop.hidden = false;
+    document.addEventListener("keydown", onKey);
+    var c = pop.querySelector(".hours-call"); if (c) c.focus({ preventScroll: true });
   }
   function check() {
     var h = pkHour();
     var closed = h >= 3 && h < 15;
+    window.sbOrdersClosed = closed;
     cartNote.hidden = !closed;
-    card.hidden = !closed || dismissed;
+    send.classList.toggle("is-closed", closed);
+    if (label) label.textContent = closed ? "Online orders open at 3 PM" : "Send Order on WhatsApp";
+    var hasItems = !document.getElementById("cart-empty") || document.getElementById("cart-empty").hidden;
+    send.disabled = closed || !hasItems;
+    if (closed && !shown) { shown = true; setTimeout(openPop, document.body.classList.contains("loading") ? 2600 : 300); }
+    if (!closed && !pop.hidden) closePop();
   }
-  document.getElementById("hours-x").addEventListener("click", function () { dismissed = true; card.hidden = true; });
+  document.getElementById("hours-x").addEventListener("click", closePop);
+  document.getElementById("hours-browse").addEventListener("click", closePop);
+  pop.addEventListener("click", function (e) { if (e.target === pop) closePop(); });
   check();
   setInterval(check, 60000);
 })();
