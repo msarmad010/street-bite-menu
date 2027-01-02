@@ -441,4 +441,7 @@ body, .tabs-wrap, .header, .topbar, .footer { background-image: none; }
 .foot-copy { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; }
 .foot-sep { color: var(--yellow); opacity: .7; }
 .credit { letter-spacing: .3px; }
-.credit b { font-family: "Libre Baskerville", serif; font-weight: 700; color: var(--yellow); }
+.credit a { display: inline-flex; align-items: center; gap: 6px; font-family: "Libre Baskerville", serif; font-weight: 700; color: var(--yellow); text-decoration: none; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
+.credit a:hover, .credit a:focus-visible { color: #e0c08a; border-bottom-color: rgba(224,192,138,.6); }
+.credit a svg { width: 13px; height: 13px; fill: currentColor; opacity: .85; }
+@media (max-width: 480px) { .foot-sep { display: none; } .foot-copy { flex-direction: column; } }
